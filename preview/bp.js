@@ -1,61 +1,75 @@
-/* Homepage Blueprint board: an example venue's eight scores climbing over six months, plus tap-to-explore
-   and "sounds like us" marking that feeds the assessment call to action. */
+/* Homepage Blueprint board: an example venue's eight area scores across three steps (audit, fixes, result),
+   tap any area for what fixes it, and mark the ones that sound like yours. */
 (function () {
   var b = document.querySelector('[data-bp]'); if (!b) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ps = [].slice.call(b.querySelectorAll('.bp-p'));
-  var knob = b.querySelector('.bp-knob'), total = b.querySelector('.bp-total');
-  var dn = b.querySelector('.bp-dn'), dk = b.querySelector('.bp-dk'), dprob = b.querySelector('.bp-dprob'), dfix = b.querySelector('.bp-dfix');
-  var dsvc = b.querySelector('.bp-dsvc a'), like = b.querySelector('.bp-like'), chips = b.querySelector('.bp-chips'), mine = b.querySelector('.bp-mine');
-  var cta = b.querySelector('.bp-book');
-  var T = 24, t = 0, last = 0, playing = false, raf, cur = 5, touched = false, auto = 0, marked = {};
-  function ease(x) { return x * x * (3 - 2 * x); }
-  function draw() {
-    var p = ease(Math.min(1, t / T)), sum = 0;
-    ps.forEach(function (el) {
-      var v = Math.round(+el.dataset.a + (+el.dataset.b - +el.dataset.a) * p); sum += v;
-      el.querySelector('.bp-bar i').style.width = v + '%';
-      el.querySelector('.bp-v').textContent = v;
-      el.classList.toggle('low', v < 55);
+  var q = function (s) { return b.querySelector(s); };
+  var bs = [].slice.call(b.querySelectorAll('.bx-b')), steps = [].slice.call(b.querySelectorAll('.bx-step'));
+  var STORY = [
+    'We score all eight areas from your bookings, finances, reviews and a walkthrough. Casa Ceiba’s lowest area is Systems, at 32.',
+    'We fix the lowest areas first. Systems and Finances climb as bookings, payments and cash tracking come together.',
+    'Every area is now holding or strong, and the overall score has gone from 45 to 81.'
+  ];
+  var FOCUS = ['sy', 'fc', 'tl'];
+  var step = 0, shown = bs.map(function (el) { return +el.dataset.s.split(',')[0]; }), cur = 5, touched = false, timer, marked = {};
+  function band(v) { return v < 50 ? 'w' : v < 75 ? 'h' : 's'; }
+  function paint(vals) {
+    var sum = 0, strong = 0, weak = 0;
+    bs.forEach(function (el, i) {
+      var v = Math.round(vals[i]); sum += v; if (v >= 75) strong++; if (v < 50) weak++;
+      el.querySelector('b').textContent = v;
+      el.querySelector('.r').style.strokeDasharray = v + ' 100';
+      el.dataset.band = band(v);
     });
-    total.textContent = Math.round(sum / ps.length);
-    knob.style.left = (p * 100) + '%';
+    q('.bx-total').textContent = Math.round(sum / bs.length);
+    q('.bx-strong').textContent = strong; q('.bx-weak').textContent = weak;
+    var v = Math.round(vals[cur]); q('.bx-ps b').textContent = v; q('.bx-ps').dataset.band = band(v);
   }
-  function show(i, user) {
-    cur = i; var el = ps[i];
-    ps.forEach(function (x, j) { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    dk.textContent = user || touched ? 'Area ' + (i + 1) + ' of 8' : 'Tap any area';
-    dn.textContent = el.querySelector('.bp-n').textContent;
-    dprob.textContent = el.dataset.prob; dfix.textContent = el.dataset.fix;
-    dsvc.textContent = el.dataset.svc + ' →'; dsvc.href = el.dataset.href;
-    like.classList.toggle('on', !!marked[el.dataset.k]);
-    like.textContent = marked[el.dataset.k] ? 'Marked as ours ✓' : 'This sounds like us';
+  function tween(to) {
+    var from = shown.slice(), t0 = performance.now(), D = reduce ? 0 : 1100;
+    function f(now) {
+      var k = D ? Math.min(1, (now - t0) / D) : 1, e = k * k * (3 - 2 * k);
+      shown = from.map(function (a, i) { return a + (to[i] - a) * e; }); paint(shown);
+      if (k < 1) requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  function go(i) {
+    step = i;
+    steps.forEach(function (s, j) { s.classList.toggle('on', j === i); s.setAttribute('aria-selected', j === i); });
+    q('.bx-story').textContent = STORY[i];
+    if (!touched) select(bs.findIndex(function (el) { return el.dataset.k === (i === 1 ? 'fc' : 'sy'); }));
+    tween(bs.map(function (el) { return +el.dataset.s.split(',')[i]; }));
+    bs.forEach(function (el) { el.classList.toggle('focus', i === 1 && FOCUS.indexOf(el.dataset.k) > -1); });
+  }
+  function select(i) {
+    cur = i; var el = bs[i];
+    bs.forEach(function (x, j) { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i); });
+    q('.bx-pn').textContent = el.dataset.name;
+    q('.bx-pprob').textContent = el.dataset.prob; q('.bx-pfix').textContent = el.dataset.fix;
+    var a = q('.bx-psvc a'); a.textContent = el.dataset.svc + ' →'; a.href = el.dataset.href;
+    var v = Math.round(shown[i]); q('.bx-ps b').textContent = v; q('.bx-ps').dataset.band = band(v);
+    var on = !!marked[el.dataset.k], like = q('.bx-like');
+    like.classList.toggle('on', on); like.textContent = on ? 'Marked as ours ✓' : 'This sounds like us';
   }
   function renderMine() {
-    var ks = Object.keys(marked);
-    chips.innerHTML = ks.map(function (k) { var el = b.querySelector('.bp-p[data-k="' + k + '"]'); return '<span>' + el.querySelector('.bp-n').textContent + '</span>'; }).join('');
-    mine.classList.toggle('has', ks.length > 0);
-    ps.forEach(function (el) { el.classList.toggle('mk', !!marked[el.dataset.k]); });
-    var sm = window.innerWidth < 761;
-    if (cta) cta.innerHTML = ks.length ? (sm ? 'Book your assessment' : 'Book your complimentary assessment') + ' &middot; ' + ks.length + ' marked &rarr;' : 'See where your venue stands &rarr;';
+    var n = Object.keys(marked).length;
+    bs.forEach(function (el) { el.classList.toggle('mk', !!marked[el.dataset.k]); });
+    q('.bx-book').innerHTML = n ? (window.innerWidth < 761 ? 'Book your assessment' : 'Book your complimentary assessment') + ' &middot; ' + n + ' marked &rarr;' : 'See where your venue stands &rarr;';
   }
-  ps.forEach(function (el, i) { el.addEventListener('click', function () { touched = true; show(i, true); }); });
-  like.addEventListener('click', function () {
-    touched = true; var k = ps[cur].dataset.k;
-    if (marked[k]) delete marked[k]; else marked[k] = 1;
-    show(cur, true); renderMine();
+  function stopAuto() { clearInterval(timer); timer = null; }
+  steps.forEach(function (s, i) { s.addEventListener('click', function () { stopAuto(); go(i); }); });
+  bs.forEach(function (el, i) { el.addEventListener('click', function () { touched = true; stopAuto(); select(i); }); });
+  q('.bx-like').addEventListener('click', function () {
+    touched = true; stopAuto(); var k = bs[cur].dataset.k;
+    if (marked[k]) delete marked[k]; else marked[k] = 1; select(cur); renderMine();
   });
-  function step(now) {
-    if (!playing) return;
-    var dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
-    t += dt; if (t > T + 4) t = 0;
-    if (!touched) { auto += dt; if (auto > 3.2) { auto = 0; show((cur + 1) % ps.length); } }
-    draw(); raf = requestAnimationFrame(step);
-  }
-  show(cur); renderMine();
-  if (reduce) { t = T; draw(); return; }
-  draw();
+  paint(shown); go(0); renderMine();
+  if (reduce) return;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-    es.forEach(function (e) { playing = e.isIntersecting; last = 0; cancelAnimationFrame(raf); if (playing) raf = requestAnimationFrame(step); });
-  }, { threshold: .25 }).observe(b);
+    es.forEach(function (e) {
+      if (e.isIntersecting && !timer && !touched) timer = setInterval(function () { go((step + 1) % 3); }, 5600);
+      if (!e.isIntersecting) stopAuto();
+    });
+  }, { threshold: .3 }).observe(b);
 })();
