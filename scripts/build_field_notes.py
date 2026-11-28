@@ -147,7 +147,7 @@ def nice_date(d):
 
 
 # ---------------------------------------------------------------- shared page head
-BASE = open("buying-a-retreat.html", encoding="utf-8").read()
+BASE = open("content/field-notes-shell.html", encoding="utf-8").read()  # frozen pre-Nov-28 page shell (head, nav, footer)
 HEAD = BASE[: BASE.index('<header class="hero')]
 MENU_V = re.search(r"js/menu\.js\?v=([\w-]+)", BASE).group(1)  # same version as the other pages
 # pages live in /field-notes/, so every local path must start at the site root
@@ -425,14 +425,12 @@ REL_RE = re.compile(r"<!-- field-notes:related -->.*?<!-- /field-notes:related -
 
 
 def related_block(items):
+    # styled for the Nov 2026 service pages (.svread in css/svc.css)
     if not items:
         return "<!-- field-notes:related --><!-- /field-notes:related -->"
-    links = "".join(
-        f'<li style="margin:.35rem 0"><a href="/field-notes/{a["slug"]}" style="color:var(--sage-dark);font-weight:500;text-underline-offset:3px">{html.escape(a["title"])}</a></li>'
-        for a in items)
-    return ('<!-- field-notes:related --><div class="fn-related" style="margin-top:2.25rem">'
-            '<p style="font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.4rem">Further reading · Field Notes</p>'
-            f'<ul style="list-style:none;padding:0;margin:0">{links}</ul></div><!-- /field-notes:related -->')
+    links = "".join(f'<a href="/field-notes/{a["slug"]}">{html.escape(a["title"])} &rarr;</a>' for a in items)
+    return ('<!-- field-notes:related --><div class="svread"><p class="label">Further reading &middot; Field Notes</p>'
+            f'{links}</div><!-- /field-notes:related -->')
 
 
 def update_related(arts):

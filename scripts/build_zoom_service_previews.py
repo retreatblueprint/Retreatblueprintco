@@ -25,11 +25,11 @@ PROOF = {
 }
 
 def faq_from(page):
-    s = open(page + '.html').read()
+    s = open('content/faq/' + page + '.html').read()  # frozen copy of each page's FAQ (Nov 28 publish)
     items = re.findall(r'<details.*?</details>', s, re.S)
     out = []
     for d in items:
-        d = re.sub(r'href="/(?=[a-z])', 'href="/preview/svc/', d)  # keep links inside the preview where a preview page exists
+        d = re.sub(r'href="/(foundation-sprint|concierge-ops|fractional-operations-director|growth-marketing|buying-a-retreat)"', r'href="/preview/svc/\1.html"', d)  # keep links inside the preview
         for a, b in FAQ_WORDS: d = d.replace(a, b)
         out.append(d)
     return '\n'.join(out)
@@ -340,7 +340,7 @@ def more_html(slug, pg):
     rd = ''
     if READING.get(slug):
         rd = '<div class="svread"><p class="label">Further reading &middot; Field Notes</p>' + ''.join(f'<a href="{h}">{t} &rarr;</a>' for h, t in READING[slug]) + '</div>'
-    return me + others + rd
+    return me + others + '<!-- field-notes:related -->' + rd + '<!-- /field-notes:related -->'
 
 def demo_html(kind):
     if kind == 'concierge':
@@ -557,7 +557,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=32">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=34">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')

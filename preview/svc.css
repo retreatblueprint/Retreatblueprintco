@@ -1014,3 +1014,6 @@
 }
 /* clear break before the FAQ card */
 #faq.svflow { padding-top: 70vh !important; }
+@media (min-width: 761px) { .dm:not(.dm--dir) .dm-log ul { height: 4.6rem; } .dm:not(.dm--dir) .dm-log { padding-top: 8px; } }
+@media (min-width: 761px) and (max-height: 920px) { .dm:not(.dm--dir) .dm-team .dm-roles { padding: 6px 10px; } .dm:not(.dm--dir) .dm-role { padding: 4px 12px; } .dm:not(.dm--dir) .dm-src { padding: .28rem .6rem; } .dm:not(.dm--dir) .dm-kpi { padding: 7px 14px; } }
+@media (min-width: 761px) and (max-height: 760px) { .sv-demo .svh .eyebrow { display: none; } }

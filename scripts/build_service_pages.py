@@ -771,7 +771,8 @@ def build(pg):
 </body>
 </html>
 ''')
-    open(f"{pg['slug']}.html", "w").write(head + "".join(out))
+    # Retired Nov 28, 2026: the live service pages now come from scripts/publish_live.py (see its docstring).
+    print("skipped", pg["slug"], "(pages now built by scripts/publish_live.py)")
 
 
 for pg in PAGES:
