@@ -216,7 +216,7 @@ PAGES = {
           items=['Bookings that depend on the owner&rsquo;s personal relationships', 'Know-how that lives only in the owner&rsquo;s head',
                  'Booking and payment accounts that don&rsquo;t transfer easily', 'Deposits already collected for retreats after closing']),
      dict(kind='flow', id='sample', faq=False, extra_html='@@BUYREPORT@@'),
-     dict(kind='steps', eyebrow='How it works', h2='7 to 10 business days, <em>inside your due diligence window.</em>',
+     dict(kind='steps', rows=True, eyebrow='How it works', h2='7 to 10 business days, <em>inside your due diligence window.</em>',
           steps=[('Kickoff call', 'Your goals, budget, timeline and concerns.', 'Day 1'), ('Data request', 'The seller shares records through your agent.', 'Days 1&ndash;3'),
                  ('Analysis', 'Financials, bookings, reviews and a mystery-shop inquiry.', 'Days 3&ndash;6'), ('Walk-through', 'On-Site: 2&ndash;3 days on the property with the owner and team. Desk: a video walk-through and owner call.', 'Days 6&ndash;8'),
                  ('Report &amp; debrief', 'Your 5-page report and a call on findings and negotiation points.', 'Days 9&ndash;10')],
@@ -558,7 +558,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=30">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=31">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
