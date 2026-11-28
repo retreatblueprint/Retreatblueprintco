@@ -113,7 +113,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('calendly.com')>-1||h.indexOf('cal.com/')>-1)n='Book a call';else if(h.indexOf('wa.me/')>-1||h.indexOf('whatsapp.com')>-1)n='WhatsApp';else if(h.indexOf('mailto:')===0)n='Email';
 if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,40)})}catch(_){}},true);
 </script>
-<link rel="stylesheet" href="preview/zoom.css?v=63">
+<link rel="stylesheet" href="preview/zoom.css?v=67">
 </head>
 <body>
 
@@ -182,22 +182,24 @@ if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribu
   <div class="wrap">
     <p class="venue-eyebrow">My framework &middot; The Retreat Blueprint</p>
     <h2 class="venue-h" id="venue-h">A property can be fully booked and still struggle to turn revenue into profit.</h2>
-    <p class="vsub">The Retreat Blueprint looks at eight areas of your venue. When one isn&rsquo;t set up well, here&rsquo;s how it tends to show up.</p>
-    <div class="venue-body">
-      <div class="venue-above">
-        <p class="venue-label">Above the surface &middot; what guests feel</p>
-        <div class="venue-cards"><div class="venue-card"><h3>Guest experience</h3><p class="vprob">Guests leave happy but don't come back or leave reviews.</p></div><div class="venue-card"><h3>Visibility and demand</h3><p class="vprob">Inquiries come in but don't turn into bookings.</p></div><div class="venue-card"><h3>Community and partners</h3><p class="vprob">Retreat leaders book once and don't return.</p></div></div>
-      </div>
-<svg class="vroots" aria-hidden="true" viewBox="0 0 1000 64" preserveAspectRatio="none">
-<path class="vline" d="M0 6 Q 125 0 250 6 T 500 6 T 750 6 T 1000 6"/>
-<path d="M167 6 C 167 36, 100 34, 100 64"/><path d="M167 6 C 167 36, 300 34, 300 64"/>
-<path d="M500 6 L 500 64"/>
-<path d="M833 6 C 833 36, 700 34, 700 64"/><path d="M833 6 C 833 36, 900 34, 900 64"/>
-<circle cx="167" cy="6" r="3"/><circle cx="500" cy="6" r="3"/><circle cx="833" cy="6" r="3"/>
-</svg>
-      <div class="venue-below">
-        <p class="venue-label">Beneath it &middot; what holds it up</p>
-        <div class="venue-cards"><div class="venue-card venue-card--dark"><h3>Revenue and pricing</h3><p class="vprob">A full calendar with thin margins.</p></div><div class="venue-card venue-card--dark"><h3>Finances and cash flow</h3><p class="vprob">The quiet months catch you off guard.</p></div><div class="venue-card venue-card--dark"><h3>Systems</h3><p class="vprob">Bookings, payments and messages live in five different places.</p></div><div class="venue-card venue-card--dark"><h3>Team and operational leadership</h3><p class="vprob">Everything still runs through you.</p></div><div class="venue-card venue-card--dark"><h3>Safety and trust</h3><p class="vprob">Guest intake, privacy and risk are handled case by case.</p></div></div>
+    <p class="vsub">The Retreat Blueprint scores eight areas of a venue. Tap any area to see how it shows up and what fixes it, and mark the ones that sound like yours.</p>
+    <div class="bp" data-bp>
+      <div class="bp-top"><div class="bp-id"><i class="bp-crest" aria-hidden="true">CC</i><b>Casa Ceiba Retreat</b><span>Blueprint score &middot; an example venue&rsquo;s first six months</span></div>
+        <div class="bp-score"><span>Overall</span><b class="bp-total">45</b></div>
+        <div class="bp-scrub"><i class="bp-knob"></i><span>Month 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Month 6</span></div></div>
+      <div class="bp-main">
+        <div class="bp-list">
+          <p class="bp-g">Above the surface &middot; what guests feel</p><button type="button" class="bp-p" data-k="ge" data-a="58" data-b="86" data-prob="Guests leave happy but don't come back or leave reviews." data-fix="A guest journey from first reply to review request, run the same way every stay." data-svc="Concierge Ops" data-href="/preview/svc/concierge-ops.html"><span class="bp-n">Guest experience</span><span class="bp-bar"><i></i></span><span class="bp-v">58</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="vd" data-a="44" data-b="78" data-prob="Inquiries come in but don't turn into bookings." data-fix="A clear position, steady content and an inquiry flow that turns interest into bookings." data-svc="Growth Marketing" data-href="/preview/svc/growth-marketing.html"><span class="bp-n">Visibility and demand</span><span class="bp-bar"><i></i></span><span class="bp-v">44</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="cp" data-a="50" data-b="74" data-prob="Retreat leaders book once and don't return." data-fix="Retreat leader follow-ups, partner terms and a past-guest list you actually use." data-svc="Growth Marketing" data-href="/preview/svc/growth-marketing.html"><span class="bp-n">Community and partners</span><span class="bp-bar"><i></i></span><span class="bp-v">50</span><span class="bp-mk" aria-hidden="true"></span></button>
+          <p class="bp-g">Beneath it &middot; what holds it up</p><button type="button" class="bp-p" data-k="rp" data-a="46" data-b="80" data-prob="A full calendar with thin margins." data-fix="Pricing and booking mix checked against your real cost per stay." data-svc="Fractional Operations Director" data-href="/preview/svc/fractional-operations-director.html"><span class="bp-n">Revenue and pricing</span><span class="bp-bar"><i></i></span><span class="bp-v">46</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="fc" data-a="38" data-b="76" data-prob="The quiet months catch you off guard." data-fix="A monthly view of cash, costs and the quiet months, before they arrive." data-svc="Fractional Operations Director" data-href="/preview/svc/fractional-operations-director.html"><span class="bp-n">Finances and cash flow</span><span class="bp-bar"><i></i></span><span class="bp-v">38</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="sy" data-a="32" data-b="90" data-prob="Bookings, payments and messages live in five different places." data-fix="One connected flow for bookings, payments and guest messages." data-svc="Foundation Sprint" data-href="/preview/svc/foundation-sprint.html"><span class="bp-n">Systems</span><span class="bp-bar"><i></i></span><span class="bp-v">32</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="tl" data-a="40" data-b="82" data-prob="Everything still runs through you." data-fix="Clear roles, SOPs and regular check-ins, so the venue runs without you in every detail." data-svc="Fractional Operations Director" data-href="/preview/svc/fractional-operations-director.html"><span class="bp-n">Team and operational leadership</span><span class="bp-bar"><i></i></span><span class="bp-v">40</span><span class="bp-mk" aria-hidden="true"></span></button><button type="button" class="bp-p" data-k="st" data-a="55" data-b="85" data-prob="Guest intake, privacy and risk are handled case by case." data-fix="Guest intake, privacy and risk handled the same way, every time." data-svc="Foundation Sprint" data-href="/preview/svc/foundation-sprint.html"><span class="bp-n">Safety and trust</span><span class="bp-bar"><i></i></span><span class="bp-v">55</span><span class="bp-mk" aria-hidden="true"></span></button>
+        </div>
+        <div class="bp-detail" aria-live="polite">
+          <p class="bp-dk">Tap any area</p><h3 class="bp-dn">Systems</h3>
+          <p class="bp-dl">When it isn&rsquo;t set up</p><p class="bp-dprob"></p>
+          <p class="bp-dl">What we put in place</p><p class="bp-dfix"></p>
+          <p class="bp-dsvc">Led by <a href="#"></a></p>
+          <button type="button" class="bp-like">This sounds like us</button>
+          <div class="bp-mine"><p>Your focus areas</p><div class="bp-chips"></div></div><a class="bp-book" href="/preview/zoom.html#assessment">See where your venue stands &rarr;</a>
+        </div>
       </div>
     </div>
     <a class="btn vcta" href="/preview/zoom.html#assessment">See where your venue stands &rarr;</a>
@@ -412,6 +414,6 @@ if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribu
 <script src="js/menu.js?v=2026-10-21a" defer></script>
 <script src="js/luxe.js?v=2026-11-07L" defer></script>
 
-<script src="preview/zoom.js?v=53" defer></script>
+<script src="preview/zoom.js?v=53" defer></script><script src="preview/bp.js?v=3" defer></script>
 </body>
 </html>
