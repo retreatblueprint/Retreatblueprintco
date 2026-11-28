@@ -371,12 +371,12 @@ def demo_html(kind):
                 '<div class="dm-log"><p>Decisions and follow-through</p><ul></ul></div></div></div>')
     if kind == 'foundation':
         items = [  # key, before label, before problem, after step, after text, quote piece id, piece name, price
-            ('inq', 'Inbox and DMs', 'Inquiries wait until you have a free evening.', 'Inquiry', 'A form and auto-replies, so every inquiry gets an answer straight away.', 'sales', 'Sales process', 'from $400'),
-            ('bk', 'Spreadsheet', 'Bookings typed in twice, and double bookings slip through.', 'Booking', 'Booking sites two-way synced into one calendar, so you never double-book.', 'book', 'Booking sites setup', '$100'),
-            ('pay', 'Bank app', 'Deposits checked by hand, one transfer at a time.', 'Payment', 'Deposits and payments requested, confirmed and tracked automatically.', 'sales', 'Sales process', 'from $400'),
-            ('msg', 'WhatsApp threads', 'Guest details scattered across chats.', 'Guest messages', 'Pre-arrival, reminders and follow-ups that send themselves, on time.', 'comm', 'Guest communication', '$150'),
-            ('num', 'Notebook', 'Last month&rsquo;s numbers are a guess.', 'Your numbers', 'What came in and went out, in one view, every month.', 'fin', 'Financial tracking', '$150'),
-            ('team', 'Your memory', 'Nothing happens unless you&rsquo;re there.', 'Your team', 'Written SOPs, so your team knows what to do without asking.', 'sop', 'SOPs for your team', '$300'),
+            ('inq', 'Inbox and DMs', 'Inquiries wait until you have a free evening.', 'Inquiry', 'A form and auto-replies, so every inquiry gets an answer straight away.', 'sales', 'Sales process: inquiry form, booking flow and payments', 'from $400'),
+            ('bk', 'Spreadsheet', 'Bookings typed in twice, and double bookings slip through.', 'Booking', 'Booking sites two-way synced into one calendar, so you never double-book.', 'book', 'Booking sites setup, two-way synced', '$100'),
+            ('pay', 'Bank app', 'Deposits checked by hand, one transfer at a time.', 'Payment', 'Deposits and payments requested, confirmed and tracked automatically.', 'sales', 'Sales process: inquiry form, booking flow and payments', 'from $400'),
+            ('msg', 'WhatsApp threads', 'Guest details scattered across chats.', 'Guest messages', 'Pre-arrival, reminders and follow-ups that send themselves, on time.', 'comm', 'Guest communication playbook and automations', '$150'),
+            ('num', 'Notebook', 'Last month&rsquo;s numbers are a guess.', 'Your numbers', 'What came in and went out, in one view, every month.', 'fin', 'Financial tracking system', 'from $150'),
+            ('team', 'Your memory', 'Nothing happens unless you&rsquo;re there.', 'Your team', 'Written SOPs, so your team knows what to do without asking.', 'sop', 'SOPs for your team roles', 'from $300'),
         ]
         nodes = ''.join(f'<button type="button" class="fx-n fx-n{i}" data-i="{i}" data-bl="{a}" data-bpr="{b}" data-al="{c}" data-at="{d}" data-q="{q}" data-pn="{pn}" data-pr="{pr}"><span class="fx-l">{a}</span><span class="fx-s">{c}</span></button>'
                         for i, (k, a, b, c, d, q, pn, pr) in enumerate(items))
@@ -388,7 +388,7 @@ def demo_html(kind):
                 '<div class="fx-tabs" role="tablist"><button type="button" class="fx-tab on" data-v="0">Before</button><button type="button" class="fx-tab" data-v="1">After the Sprint</button></div>'
                 '<div class="fx-body"><div class="fx-field"><svg class="fx-lines" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"></svg>' + nodes + '</div>'
                 '<div class="fx-panel" aria-live="polite"><p class="fx-pk">Before</p><h3 class="fx-pn"></h3><p class="fx-pt"></p>'
-                '<p class="fx-pb">Built by <b></b> <span></span></p>'
+                '<p class="fx-pb"><small>Set up by this piece of the Sprint</small><b></b> <span></span></p>'
                 '<div class="fx-pact"><a class="fx-add" href="#quote">Add to my quote</a><button type="button" class="fx-next">Next &rarr;</button></div></div></div></div>')
     return ''
 
@@ -531,8 +531,8 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=25">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=5" defer></script>', shell_foot)
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=27">\n</head>')
+    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=6" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
     os.makedirs('preview/svc', exist_ok=True)
