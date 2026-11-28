@@ -225,6 +225,72 @@
     paint();
   }
 
+
+  /* ---------- Fractional Director: Wairua operations dashboard (click a week; short guided tour on first view) ---------- */
+  function ops(b) {
+    var wks = $$(b, '.ox-wk'), cells = $$(b, '.ox-c'), sel = -1, fixed = false, touched = false, tm = [];
+    var NAMES = ['14 Apr', '21 Apr', '28 Apr', '5 May', '12 May', '19 May', '26 May', '2 Jun', '9 Jun', '16 Jun', '23 Jun', '30 Jun'];
+    var EASTER = { rev: 21900, rows: [['Food', 6800], ['Staff', 7200, 6400], ['Midweek package extras', 4460, 1200, 1], ['Booking fees', 2140], ['Laundry and housekeeping', 1350], ['Utilities', 700]] };
+    var SH = [['Food', .27], ['Staff', .27], ['Package extras', .05], ['Booking fees', .09], ['Laundry and housekeeping', .06], ['Utilities', .04]];
+    function booked(w) { return cells.filter(function (c) { return +c.dataset.w === w && (c.classList.contains('g') || c.classList.contains('b')); }).length; }
+    function money(n) { return (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
+    function cap(t) { $(b, '.ox-cap').textContent = t; }
+    function show(w) {
+      sel = w; b.classList.add('open');
+      wks.forEach(function (x, i) { x.classList.toggle('on', i === w); });
+      cells.forEach(function (c) { c.classList.toggle('sel', +c.dataset.w === w); });
+      var n = booked(w), occ = Math.round(n / 8 * 100), rows, rev, tot = 0, html = '';
+      if (w === 2) {
+        rev = EASTER.rev;
+        rows = EASTER.rows.map(function (r) { return [r[0], fixed && r[2] !== undefined ? r[2] : r[1], r[3] && !fixed]; });
+        $(b, '.ox-n').textContent = 'Easter week';
+        $(b, '.ox-sub').textContent = 'Two group retreats, midweek package, full house';
+      } else {
+        rev = n * 2350;
+        rows = SH.map(function (r) { return [r[0], rev * r[1]]; });
+        $(b, '.ox-n').textContent = 'Week of ' + NAMES[w];
+        $(b, '.ox-sub').textContent = n ? n + ' of 8 spaces booked' : 'Open week';
+      }
+      $(b, '.ox-k').textContent = 'Week of ' + NAMES[w] + ' · ' + occ + '% booked';
+      html += '<div class="ox-r"><span>Room and package revenue</span><i><em style="width:100%"></em></i><b>' + money(rev) + '</b></div>';
+      rows.forEach(function (r) { tot += r[1]; html += '<div class="ox-r' + (r[2] ? ' bad' : '') + '"><span>' + r[0] + '</span><i><em style="width:' + (rev ? Math.round(r[1] / rev * 100) : 0) + '%"></em></i><b>−' + money(r[1]).replace('−', '') + '</b></div>'; });
+      $(b, '.ox-rows').innerHTML = html;
+      var kept = rev - tot, k = $(b, '.ox-kept');
+      k.textContent = (kept > 0 ? '+' : '') + money(kept); k.className = 'ox-kept ' + (kept < 0 ? 'neg' : 'pos');
+      b.classList.toggle('easter', w === 2);
+      b.classList.toggle('loss', kept < 0);
+    }
+    function reprice() {
+      fixed = true; b.classList.add('fixed'); $(b, '.ox-fix').textContent = 'Repriced ✓';
+      $(b, '.ox-mg').textContent = '15'; $(b, '.ox-a1').classList.add('done'); $(b, '.ox-a1').classList.remove('glow');
+      show(2); cap('Repriced and staffed to bookings: the same week now keeps $3,310.');
+    }
+    function reset() {
+      fixed = false; b.classList.remove('fixed'); $(b, '.ox-fix').textContent = 'Reprice the midweek package';
+      $(b, '.ox-mg').textContent = '11'; $(b, '.ox-a1').classList.remove('done');
+      show(2); cap('Easter week is fully booked. After food, staff and package extras, it loses $750.');
+    }
+    function stopTour() { tm.forEach(clearTimeout); tm = []; }
+    wks.forEach(function (x, i) { x.addEventListener('click', function () { touched = true; stopTour(); show(i); cap(i === 2 ? (fixed ? 'Repriced: the same week now keeps $3,310.' : 'Easter week is fully booked. After food, staff and package extras, it loses $750.') : 'A regular week: costs covered, margin kept.'); }); });
+    cells.forEach(function (c) { c.addEventListener('click', function () { wks[+c.dataset.w].click(); }); });
+    $(b, '.ox-fix').addEventListener('click', function () { touched = true; stopTour(); if (sel !== 2) show(2); reprice(); });
+    $(b, '.ox-reset').addEventListener('click', function () { touched = true; stopTour(); reset(); });
+    // runway bars
+    var M = ['A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D', 'J', 'F', 'M'], V = [4.2, 4.6, 4.4, 3.6, 2.6, 1.8, 2.0, 2.9, 3.8, 4.5, 4.8, 4.9];
+    $(b, '.ox-rw').innerHTML = V.map(function (v, i) { return '<span class="' + (v < 2.1 ? 'lo' : '') + '"><i style="height:' + (v / 5 * 100) + '%"></i><em>' + M[i] + '</em></span>'; }).join('');
+    cap('Wairua Retreat is fully booked for Easter. Click the week to see what it really earns.');
+    show(2); b.classList.remove('open');
+    var played = false;
+    function tour() {
+      if (played || touched || reduce) return; played = true;
+      tm.push(setTimeout(function () { show(2); cap('Easter week is fully booked. After food, staff and package extras, it loses $750.'); }, 900));
+      tm.push(setTimeout(function () { $(b, '.ox-a1').classList.add('glow'); cap('The midweek package is priced below cost.'); }, 4200));
+      tm.push(setTimeout(function () { reprice(); }, 7600));
+    }
+    onScreen(b, function (vis) { if (vis) tour(); });
+  }
+
+  $$(document, '.ox[data-demo="ops"]').forEach(ops);
   $$(document, '.gx[data-demo="growth"]').forEach(growth);
   $$(document, '.fx[data-demo="foundation"]').forEach(foundation);
   $$(document, '.dm[data-demo="concierge"]').forEach(concierge);

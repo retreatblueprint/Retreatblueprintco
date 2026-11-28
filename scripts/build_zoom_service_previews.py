@@ -125,9 +125,9 @@ PAGES = {
              aud='For retreat centers, eco-lodges, boutique hotels and resorts.',
              price=None, jump=('#tiers', 'Compare packages &darr;')),
    stops=[
-     dict(kind='demo', demo='director', eyebrow='The numbers', h2='Performance is more <em>than occupancy.</em>',
+     dict(kind='demo', demo='ops', eyebrow='The numbers', h2='Your busiest week might be <em>the one costing you the most.</em>',  # approved (LinkedIn post line)
           sub='A full calendar doesn&rsquo;t always translate into a healthy bottom line. I connect financial performance with the operational realities behind it, helping owners understand what is driving results and where changes can make the greatest difference.',
-          note='For exclusive-use or package-based retreats, the measures are shaped around your business model.'),
+          note='An example venue. Click any week to see what it really earns.'),
      dict(kind='signs', style='fit', eyebrow='Who it&rsquo;s for', h2='When the business needs another level of leadership.',
           sub='Not every retreat needs a full-time operations director. But as a property develops, the decisions become more complex, and the need for experienced oversight becomes more important. This partnership may be right for you if:',
           list=['Your property is operating, but performance isn&rsquo;t where it should be.',
@@ -376,6 +376,29 @@ def demo_html(kind):
                 + ''.join(f'<line x1="20" x2="580" y1="{180 - (v - 40) * 160 / 30:.0f}" y2="{180 - (v - 40) * 160 / 30:.0f}" class="g"/><text x="0" y="{184 - (v - 40) * 160 / 30:.0f}">{v}</text>' for v in (40, 50, 60, 70))
                 + '<path class="dm-be" d=""/><path class="dm-occ" d=""/><circle class="dm-dot" r="6" cx="20" cy="180"/></svg></div>'
                 '<div class="dm-log"><p>Decisions and follow-through</p><ul></ul></div></div></div>')
+    if kind == 'ops':
+        rooms = ['Casita 1', 'Casita 2', 'Casita 3', 'Casita 4', 'Treehouse', 'Garden suite', 'Villa', 'Yoga shala']
+        wks = ['14 Apr', '21 Apr', '28 Apr', '5 May', '12 May', '19 May', '26 May', '2 Jun', '9 Jun', '16 Jun', '23 Jun', '30 Jun']
+        pat = ['bggbobhoobgo', 'bggbhbbobgbo', 'gggboobhobgg', 'gggobbobobgb', 'gbgbbobboogh', 'gbgoobhbbogb', 'bggobgbobbgo', 'gggogboogbgo']
+        cal = '<div></div>' + ''.join(f'<button type="button" class="ox-wk" data-w="{i}">{w}</button>' for i, w in enumerate(wks))
+        for ri, r in enumerate(rooms):
+            cal += f'<div class="ox-rm">{r}</div>' + ''.join(f'<i class="ox-c {(("b" if ri % 3 == 1 else "g") if i == 2 else pat[ri][i]).replace("o", "")}" data-w="{i}"></i>' for i in range(12))
+        return ('<div class="ox" data-demo="ops">'
+                '<div class="ox-top"><i class="fx-mark" aria-hidden="true"></i><div><b>Wairua Retreat</b><span>Operations &middot; example venue</span></div><i class="ox-sp"></i>'
+                '<span class="ox-chip">Mon 14 April</span><span class="ox-chip ox-chip--d">Owner view</span></div>'
+                '<div class="ox-kpis"><div><span>Occupancy, next 30 days</span><b>86<small>%</small></b></div>'
+                '<div><span>Revenue this month</span><b>$48.2k<small>of $52k</small></b></div>'
+                '<div><span>Cash runway</span><b>4.2<small>months</small></b><em>Dips to 1.8 in September</em></div>'
+                '<div><span>Average margin per stay</span><b><i class="ox-mg">11</i><small>%</small></b></div></div>'
+                '<p class="ox-cap"></p>'
+                '<div class="ox-mid"><div class="ox-card ox-calw"><div class="ox-h"><b>Next 12 weeks</b><span>Click a week</span></div><div class="ox-cal">' + cal + '</div></div>'
+                '<div class="ox-side"><p class="ox-k"></p><h3 class="ox-n"></h3><p class="ox-sub"></p><div class="ox-rows"></div>'
+                '<div class="ox-tot"><span>What the week keeps</span><b class="ox-kept"></b></div>'
+                '<div class="ox-act"><button type="button" class="ox-fix">Reprice the midweek package</button><button type="button" class="ox-reset">Reset</button></div></div></div>'
+                '<div class="ox-bot"><div class="ox-card"><div class="ox-h"><b>Cash runway</b><span>Months of costs covered</span></div><div class="ox-rw"></div></div>'
+                '<div class="ox-card ox-alerts"><div class="ox-h"><b>Alerts</b><span>Needs a decision</span></div>'
+                '<p class="ox-a ox-a1"><i class="r"></i>Midweek package priced below cost: &minus;$38 a night</p><p class="ox-a"><i></i>Deposit overdue: breathwork group, 2 May</p><p class="ox-a"><i></i>Cash dips under 2 months in September</p></div></div>'
+                '</div>')
     if kind == 'growth':
         st = [('seen', 'Seen', 'People who found the property', 'A clear position, then content on a schedule across Instagram, Google and retreat directories.'),
               ('inq', 'Inquired', 'Inquiries from guests and retreat leaders', 'Every page leads to one inquiry form, and outreach goes to retreat leaders who fit.'),
@@ -557,8 +580,8 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=34">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=35">\n</head>')
+    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=9" defer></script>', shell_foot)
     shell_nav = shell_nav.replace('<a href="/preview/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/preview/" class="nav-link">Home')
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
