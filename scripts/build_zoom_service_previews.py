@@ -200,7 +200,7 @@ PAGES = {
  'buying-a-retreat': dict(
    name='Buying a Retreat', acc='#5B6B3A', accd='#47552C', soft='#E6EAD8', call=CAL + 'retreat-buyer-call',
    photos=['photo-1675432979329-e8f2ac1cd914', 'photo-1656039306242-0d36a34cda1d', 'photo-1710330758725-ff587bc14ffe',
-           'photo-1789930153509-2c8a0c3ccec4', 'photo-1789930153694-14f21db66d1d',
+           'photo-1789930153509-2c8a0c3ccec4', 'photo-1789930153694-14f21db66d1d', 'photo-1789930153694-14f21db66d1d',
            'photo-1772703003096-fe4096559f81', 'photo-1709390083401-4fdbc56970d9', 'photo-1731924823462-5614a26b4ede'],
    hero=dict(eyebrow='Buying a retreat, eco-lodge or boutique hotel? &middot; pre-purchase operations review',
              h1='Buy the business<br><em>behind the view.</em>',  # DRAFT idea-led
@@ -219,7 +219,8 @@ PAGES = {
                  ('Report &amp; debrief', 'Your 5-page report and a call on findings and negotiation points.', 'Days 9&ndash;10')],
           note='<b>The best time to start:</b> once your offer is accepted and before you sign the final purchase agreement. <span class="svnote-x">Ask your lawyer to make the review a condition of your offer, so you have time to act on what it finds.</span>'),
      dict(kind='flow', id='packages', faq=False, tiers=None, extra_html='@@BUYPACKAGES@@'),
-     dict(kind='flow', id='agents', faq_page='buying-a-retreat', extra_html='@@BUYAGENTS@@'),
+     dict(kind='flow', id='agents', faq=False, extra_html='@@BUYAGENTS@@'),
+     dict(kind='flow', id='faq', faq_page='buying-a-retreat'),
      dict(kind='close', eyebrow='Start with a conversation', h2='Tell me about the property <em>you&rsquo;re looking at.</em>',
           body='A free 30-minute call. No obligation, just a clear next step.'),
    ]),
@@ -262,6 +263,7 @@ EXTRA = {
  <ol class="svareas">""" + ''.join(f'<li><span>{n+1:02d}</span><b>{a}</b><p>{b}</p></li>' for n, (a, b) in enumerate(AREAS)) + """</ol></div>""",
  '@@BUYREPORT@@': """<div class="svbuy"><p class="label">What you receive</p><h2 class="title">A detailed 5-page report, so you know exactly what you&rsquo;re buying.</h2>
  <p class="lead">Every review ends with a detailed 5-page report. You&rsquo;ll know what the business really earns and costs, what could go wrong after closing and what to ask for before you sign, plus a week-by-week plan for your first 90 days. Written in plain language and ready to share with your lawyer, accountant and agent.</p>
+ <p class="svrp-hint">Tap any page to open it full size.</p>
  <div class="svrp">""" + ''.join(
     f'<figure><button type="button" data-viewer="report" data-page="{n+1}" aria-label="Open page {n+1} of the sample report"><img src="{IMG}sample-report-page-{n+1}.jpg" alt="Page {n+1} of the sample report: {a}" loading="lazy"></button><span>Page {n+1}</span><b>{a}</b><p>{b}</p></figure>'
     for n, (a, b) in enumerate(RP)) + """</div>
@@ -555,7 +557,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=31">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=32">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
