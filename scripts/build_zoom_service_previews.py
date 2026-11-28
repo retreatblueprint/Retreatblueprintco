@@ -172,7 +172,7 @@ PAGES = {
    ]),
  'growth-marketing': dict(
    name='Growth Marketing', acc='#8A5414', accd='#6E420F', soft='#F2E6D3', call=CAL + 'growth-marketing-call',
-   photos=['photo-1588504633950-9dc518941e93', 'photo-1772064901543-fb4a5d9f4736', 'photo-1772064901616-00264a6c4104',
+   photos=['photo-1588504633950-9dc518941e93', 'photo-1772064901543-fb4a5d9f4736', 'photo-1772064901543-fb4a5d9f4736', 'photo-1772064901616-00264a6c4104',
            'photo-1782739249749-62de55c76535', 'photo-1782739249749-62de55c76535', 'photo-1762254923872-5bdc4210eb90'],
    hero=dict(eyebrow='Growth Marketing &middot; marketing for retreats and boutique hotels',
              h1='The right guests are already looking<br><em>for a place like yours.</em>',  # DRAFT idea-led
@@ -180,17 +180,15 @@ PAGES = {
              aud='For retreat centers, eco-lodges, boutique hotels and resorts.',
              price=None, jump=('#levels', 'Choose your level &darr;')),  # DRAFT price from Shila
    stops=[
-     dict(kind='signs', eyebrow='Is this you?', h2='Great properties stay quiet when the right people can&rsquo;t find them.',  # DRAFT
-          sub='Growth Marketing closes each of these gaps.',  # DRAFT
-          cards=[('Your website says what you have, not who it&rsquo;s for', 'A clear position: who your property is for.'),
-                 ('Your best moments never make it online', 'Content that shows the experience.'),
-                 ('Posting waits for a free afternoon', 'A consistent presence, scheduled.'),
-                 ('Inquiries come in waves, then stop', 'A steady pipeline from outreach and a lead generator.')],
+     dict(kind='demo', demo='growth', eyebrow='The guest journey', h2='From first look <em>to booked, and back again.</em>',  # DRAFT
+          note='An example venue. Click a month, then hover over any stage to see what we do there.'),  # DRAFT
+     dict(kind='signs', style='fromto', with_='With Growth Marketing', eyebrow='Is this you?', h2='Great properties stay quiet when the right people can&rsquo;t find them.',  # DRAFT
+          cards=[('Your website says what you have, not who it&rsquo;s for', 'A clear position, so the right guests see themselves in it.'),
+                 ('Your best moments never make it online', 'Content that shows the experience, created for you.'),
+                 ('Posting waits for a free afternoon', 'A consistent presence, planned and scheduled each month.'),
+                 ('Inquiries come in waves, then stop', 'A steady pipeline from outreach, follow-ups and a lead generator.')],
           cta=('#levels', 'Choose your level &darr;')),
-     dict(kind='levels', id='levels', eyebrow='Choose your level', h2='From strategy only <em>to fully managed.</em>',
-          levels=[('Strategy only', 'The plan, ready for your team', 'For venues with someone to run marketing day to day, who need the direction.', ['Marketing strategy and positioning', 'Content direction']),
-                  ('Fully managed', 'Strategy plus a dedicated team', 'Everything in strategy only, then executed for you, end to end.', ['Dedicated marketing lead, fully managed', 'Content creation handled end to end', 'Social media systems and scheduling', 'Outreach campaigns and sales funnel', 'Custom lead generator'])],
-          note='From $500 USD &middot; scope discussed on inquiry.'),
+     dict(kind='flow', id='levels', faq=False, tiers=None, extra_html='@@GROWTHLEVELS@@'),
      dict(kind='steps', eyebrow='How it starts', h2='From first call to campaigns going out.',
           steps=[('Free call', 'Your guests, your goals, and what&rsquo;s worked so far.'),
                  ('Strategy', 'Positioning, channels and a content plan.'),
@@ -242,6 +240,15 @@ RP = [('Score &amp; summary', 'Your Operations Health Score across 8 areas, the 
 IMG = 'assets/img/buying-a-retreat/'
 
 EXTRA = {
+ '@@GROWTHLEVELS@@': """<div class="svpkwrap"><p class="label">Choose your level</p><h2 class="title">From strategy only to fully managed.</h2>
+ <p class="lead">Scope is built around what you actually need. Both levels start with positioning, so every post, email and outreach message speaks to the guests who fit your property.</p>
+ <div class="svpks svpks--2">
+  <div class="svpk"><div class="svpk-top"><p class="svrk">For venues with someone to run marketing</p><h3>Strategy only</h3><p class="svpk-price">From <b>$500</b> <span>USD / month</span></p><p class="svpk-desc">The plan, ready for your team: who you&rsquo;re for, where to show up and what to say.</p><a class="btn svtb" href="@@CALL@@" target="_blank" rel="noopener">Discuss Strategy only</a></div>
+   <p class="svpk-plus">What&rsquo;s included</p><ul><li>Marketing strategy and positioning: who your property is for, and why they choose you</li><li>Channel plan: where your guests and retreat leaders actually look</li><li>Content direction: themes, formats and a monthly content plan</li><li>A monthly review of what&rsquo;s bringing in inquiries</li></ul></div>
+  <div class="svpk svpk--mid"><div class="svpk-top"><p class="svrk">Done for you, end to end</p><h3>Fully managed</h3><p class="svpk-price"><b>Priced on scope</b> <span>agreed on a free call</span></p><p class="svpk-desc">Strategy plus a dedicated team that creates, posts, reaches out and follows up for you.</p><a class="btn svtb" href="@@CALL@@" target="_blank" rel="noopener">Discuss Fully managed</a></div>
+   <p class="svpk-plus">Everything in Strategy only, plus</p><ul><li>A dedicated marketing lead, fully managed</li><li>Content creation handled end to end</li><li>Social media systems and scheduling</li><li>Outreach campaigns to guests and retreat leaders, and a sales funnel</li><li>A custom lead generator that collects interested guests</li></ul></div>
+ </div>
+ <p class="svpk-note">Marketing brings in more inquiries, so they need somewhere to land. If bookings still run through your inbox and memory, pair it with the <a href="/preview/svc/foundation-sprint.html">Foundation Sprint</a> or <a href="/preview/svc/concierge-ops.html">Concierge Ops</a>.</p></div>""",
  '@@BUYTWO@@': """<div class="svbuy"><p class="label">Two ways I help</p><h2 class="title">Before you buy, and after you get the keys.</h2>
  <div class="svpaths">
   <div class="svpath"><p class="svrk">For buyers and investors &middot; thinking of buying</p><h3>Pre-Purchase Operations Review</h3>
@@ -316,7 +323,7 @@ OTHERS = {
  'foundation-sprint': ('Foundation Sprint', 'The systems behind a smooth stay, built piece by piece: bookings, payments, guest communication and your numbers.', 'From $100 &middot; build your own quote'),
  'concierge-ops': ('Concierge Ops', 'Every inquiry and guest message answered in your voice, so guests feel looked after from the first email.', 'From $250 USD / month'),
  'fractional-operations-director': ('Fractional Retreat Operations Director', 'Your part-time operations director for the guest experience, the numbers, the team and the systems.', 'From $1,800 USD / month'),
- 'growth-marketing': ('Growth Marketing', 'Strategy, content and outreach so the right guests and retreat leaders find you and know what to expect.', 'From $500 USD'),
+ 'growth-marketing': ('Growth Marketing', 'Strategy, content and outreach so the right guests find your property, trust it and book.', 'From $500 USD / month'),
  'buying-a-retreat': ('Buying a retreat?', 'Pre-purchase review and your first 90 days.', 'From $1,200 USD'),
 }
 READING = {
@@ -370,6 +377,23 @@ def demo_html(kind):
                 + ''.join(f'<line x1="20" x2="580" y1="{180 - (v - 40) * 160 / 30:.0f}" y2="{180 - (v - 40) * 160 / 30:.0f}" class="g"/><text x="0" y="{184 - (v - 40) * 160 / 30:.0f}">{v}</text>' for v in (40, 50, 60, 70))
                 + '<path class="dm-be" d=""/><path class="dm-occ" d=""/><circle class="dm-dot" r="6" cx="20" cy="180"/></svg></div>'
                 '<div class="dm-log"><p>Decisions and follow-through</p><ul></ul></div></div></div>')
+    if kind == 'growth':
+        st = [('seen', 'Seen', 'People who found the property', 'A clear position, then content on a schedule across Instagram, Google and retreat directories.'),
+              ('inq', 'Inquired', 'Inquiries from guests and retreat leaders', 'Every page leads to one inquiry form, and outreach goes to retreat leaders who fit.'),
+              ('book', 'Booked', 'Inquiries that became bookings', 'Follow-ups until they book or decide, and a lead generator that keeps interested guests warm.'),
+              ('back', 'Returned', 'Past guests and leaders who rebooked', 'Past guests and retreat leaders invited back by email, with a reason to return.')]
+        rows = ''.join(f'<button type="button" class="gx-s" data-i="{i}" data-t="{d}" data-w="{w}"><span class="gx-sn">{n}</span><span class="gx-bar"><i></i></span><b class="gx-v">0</b><span class="gx-sub">{sub}</span></button>'
+                       for i, (k, n, sub, w) in enumerate(st) for d in [''])
+        return ('<div class="gx" data-demo="growth">'
+                '<div class="fx-head"><div class="fx-brand"><i class="fx-mark" aria-hidden="true"></i><b>Wairua Retreat</b><span>An example venue</span></div>'
+                '<div class="fx-stat"><span>Inquiry to booking</span><b class="gx-k1">22%</b></div>'
+                '<div class="fx-stat"><span>Bookings this month</span><b class="gx-k2">4</b></div>'
+                '<div class="fx-stat"><span>Returning guests</span><b class="gx-k3">0</b></div></div>'
+                '<div class="gx-row"><div class="fx-tabs" role="tablist"><button type="button" class="fx-tab on" data-m="0">Month 1</button><button type="button" class="fx-tab" data-m="1">Month 3</button><button type="button" class="fx-tab" data-m="2">Month 6</button></div><p class="gx-cap"></p></div>'
+                '<div class="fx-body"><div class="gx-field">' + rows + '</div>'
+                '<div class="fx-panel gx-panel" aria-live="polite"><p class="fx-pk">Stage</p><div class="gx-ptop"><h3 class="fx-pn"></h3><b class="gx-pv"></b></div><p class="gx-pchg"></p>'
+                '<p class="gx-pl">What we do here</p><p class="fx-pt"></p>'
+                '<div class="fx-pact"><a class="fx-add" href="#levels">Choose your level</a><button type="button" class="fx-next">Next stage &rarr;</button></div></div></div></div>')
     if kind == 'foundation':
         items = [  # key, before label, before problem, after step, after text, quote piece id, piece name, price
             ('inq', 'Inbox and DMs', 'Inquiries wait until you have a free evening.', 'Inquiry', 'A form and auto-replies, so every inquiry gets an answer straight away.', 'sales', 'Sales process: inquiry form, booking flow and payments', 'from $400'),
@@ -534,8 +558,8 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=28">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=7" defer></script>', shell_foot)
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=30">\n</head>')
+    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
     os.makedirs('preview/svc', exist_ok=True)

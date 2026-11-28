@@ -185,6 +185,47 @@
     onScreen(b, function (vis) { if (vis) setTimeout(lines, 50); });
   }
 
+
+  /* ---------- Growth Marketing: guest journey funnel, click months, hover stages ---------- */
+  function growth(b) {
+    var ss = $$(b, '.gx-s'), tabs = $$(b, '.fx-tab'), m = 0, cur = 0;
+    var V = [[1200, 18, 4, 0], [4800, 46, 14, 2], [9600, 82, 27, 6]];
+    var CAP = ['Before: a beautiful property few people find, and inquiries that go quiet.',
+               'Positioning and content are live, outreach has started, and every inquiry gets a follow-up.',
+               'More of the right people find Wairua, a third of inquiries book, and past guests come back.'];
+    function fmtn(n) { return Math.round(n).toLocaleString('en-US'); }
+    function paint() {
+      var v = V[m];
+      ss.forEach(function (el, i) {
+        var w = i === 0 ? 100 : Math.max(6, Math.log10(v[i] + 1) / Math.log10(10000) * 100);
+        el.querySelector('.gx-bar i').style.width = w + '%';
+        el.querySelector('.gx-v').textContent = fmtn(v[i]);
+      });
+      $(b, '.gx-k1').textContent = Math.round(v[2] / v[1] * 100) + '%';
+      $(b, '.gx-k2').textContent = v[2]; $(b, '.gx-k3').textContent = v[3];
+      $(b, '.gx-cap').textContent = CAP[m];
+      tabs.forEach(function (t, j) { t.classList.toggle('on', j === m); t.setAttribute('aria-selected', j === m); });
+      b.dataset.m = m; select(cur);
+    }
+    function select(i) {
+      cur = i; var el = ss[i], v = V[m][i], v0 = V[0][i];
+      ss.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+      $(b, '.fx-pk').textContent = 'Stage ' + (i + 1) + ' of 4';
+      $(b, '.fx-pn').textContent = el.querySelector('.gx-sn').textContent;
+      $(b, '.gx-pv').textContent = fmtn(v);
+      $(b, '.gx-pchg').textContent = m === 0 ? el.querySelector('.gx-sub').textContent + ', month 1' : (v0 ? '↑ ' + Math.round((v - v0) / v0 * 100) + '% since month 1' : '↑ from none in month 1');
+      $(b, '.fx-pt').textContent = el.dataset.w;
+    }
+    tabs.forEach(function (t, j) { t.addEventListener('click', function () { m = j; paint(); }); });
+    ss.forEach(function (el, i) {
+      el.addEventListener('click', function () { select(i); });
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) el.addEventListener('mouseenter', function () { select(i); });
+    });
+    $(b, '.fx-next').addEventListener('click', function () { select((cur + 1) % ss.length); });
+    paint();
+  }
+
+  $$(document, '.gx[data-demo="growth"]').forEach(growth);
   $$(document, '.fx[data-demo="foundation"]').forEach(foundation);
   $$(document, '.dm[data-demo="concierge"]').forEach(concierge);
   $$(document, '.dm[data-demo="director"]').forEach(director);
