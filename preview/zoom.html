@@ -113,7 +113,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('calendly.com')>-1||h.indexOf('cal.com/')>-1)n='Book a call';else if(h.indexOf('wa.me/')>-1||h.indexOf('whatsapp.com')>-1)n='WhatsApp';else if(h.indexOf('mailto:')===0)n='Email';
 if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,40)})}catch(_){}},true);
 </script>
-<link rel="stylesheet" href="preview/zoom.css?v=71">
+<link rel="stylesheet" href="preview/zoom.css?v=72">
 </head>
 <body>
 
@@ -195,7 +195,7 @@ if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribu
         <button type="button" class="bx-step" data-i="1"><b>Month 3</b><span>The fixes</span></button>
         <button type="button" class="bx-step" data-i="2"><b>Month 6</b><span>The result</span></button>
       </div>
-      <p class="bx-story"></p><p class="bx-hint">Tap a month, then any area to look inside it.</p>
+      <p class="bx-story"></p><p class="bx-hint"><span class="bx-h-t">Tap a month, then any area to look inside it.</span><span class="bx-h-d">Click a month, then hover over any area to look inside it.</span></p>
       <div class="bx-body">
         <div class="bx-field">
           <div class="bx-legend"><span class="l1">0&ndash;49 needs work</span><span class="l2">50&ndash;74 holding</span><span class="l3">75+ strong</span></div>
@@ -423,6 +423,6 @@ if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribu
 <script src="js/menu.js?v=2026-10-21a" defer></script>
 <script src="js/luxe.js?v=2026-11-07L" defer></script>
 
-<script src="preview/zoom.js?v=53" defer></script><script src="preview/bp.js?v=5" defer></script>
+<script src="preview/zoom.js?v=53" defer></script><script src="preview/bp.js?v=6" defer></script>
 </body>
 </html>

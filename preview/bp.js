@@ -69,6 +69,8 @@
   function stopAuto() { clearInterval(timer); timer = null; }
   steps.forEach(function (s, i) { s.addEventListener('click', function () { stopAuto(); go(i); }); });
   bs.forEach(function (el, i) { el.addEventListener('click', function () { touched = true; stopAuto(); select(i); }); });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+    bs.forEach(function (el, i) { el.addEventListener('mouseenter', function () { touched = true; b.classList.add('used'); if (cur !== i) select(i); }); });
   q('.bx-like').addEventListener('click', function () {
     touched = true; stopAuto(); var k = bs[cur].dataset.k;
     if (marked[k]) delete marked[k]; else marked[k] = 1; select(cur); renderMine();
