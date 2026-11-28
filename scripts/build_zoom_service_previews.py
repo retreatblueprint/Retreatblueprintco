@@ -200,7 +200,7 @@ PAGES = {
  'buying-a-retreat': dict(
    name='Buying a Retreat', acc='#5B6B3A', accd='#47552C', soft='#E6EAD8', call=CAL + 'retreat-buyer-call',
    photos=['photo-1675432979329-e8f2ac1cd914', 'photo-1656039306242-0d36a34cda1d', 'photo-1710330758725-ff587bc14ffe',
-           'photo-1711948728889-614d5d0030f8', 'photo-1789930153509-2c8a0c3ccec4', 'photo-1789930153694-14f21db66d1d',
+           'photo-1789930153509-2c8a0c3ccec4', 'photo-1789930153694-14f21db66d1d',
            'photo-1772703003096-fe4096559f81', 'photo-1709390083401-4fdbc56970d9', 'photo-1731924823462-5614a26b4ede'],
    hero=dict(eyebrow='Buying a retreat, eco-lodge or boutique hotel? &middot; pre-purchase operations review',
              h1='Buy the business<br><em>behind the view.</em>',  # DRAFT idea-led
@@ -212,9 +212,6 @@ PAGES = {
           sub='When you buy a retreat or boutique hospitality property, you&rsquo;re buying a business as much as a property. How well it runs depends on bookings, people and systems that never show up in a listing, and that&rsquo;s where buyers lose money.',
           roles=[('Lawyer or notary', 'Title, liens and transfer'), ('Inspector', 'The buildings'), ('Accountant', 'The books and taxes'), ('Retreat Blueprint Co.', 'How the business runs')]),
      dict(kind='flow', id='review', faq=False, extra_html='@@BUYTWO@@'),
-     dict(kind='unseen', eyebrow='After closing', h2='What buyers often don&rsquo;t see <em>until after closing.</em>',
-          items=['Bookings that depend on the owner&rsquo;s personal relationships', 'Know-how that lives only in the owner&rsquo;s head',
-                 'Booking and payment accounts that don&rsquo;t transfer easily', 'Deposits already collected for retreats after closing']),
      dict(kind='flow', id='sample', faq=False, extra_html='@@BUYREPORT@@'),
      dict(kind='steps', rows=True, eyebrow='How it works', h2='7 to 10 business days, <em>inside your due diligence window.</em>',
           steps=[('Kickoff call', 'Your goals, budget, timeline and concerns.', 'Day 1'), ('Data request', 'The seller shares records through your agent.', 'Days 1&ndash;3'),
