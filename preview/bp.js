@@ -6,7 +6,7 @@
   var q = function (s) { return b.querySelector(s); };
   var bs = [].slice.call(b.querySelectorAll('.bx-b')), steps = [].slice.call(b.querySelectorAll('.bx-step'));
   var STORY = [
-    'We score all eight areas from your bookings, finances, reviews and a walkthrough. Casa Ceiba’s lowest area is Systems, at 32.',
+    'We score all eight areas from your bookings, finances, reviews and a walkthrough. Wairua’s lowest area is Systems, at 32.',
     'We fix the lowest areas first. Systems and Finances climb as bookings, payments and cash tracking come together.',
     'Every area is now holding or strong, and the overall score has gone from 45 to 81.'
   ];

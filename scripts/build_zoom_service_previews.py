@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the hidden zoom-style previews of the four service pages (preview/svc/<slug>.html).
 
-Uses the homepage zoom preview (preview/zoom.html) as the shell for head, nav and footer,
+Uses the homepage zoom preview (preview/index.html) as the shell for head, nav and footer,
 so every page shares the same look. Each page: a wide hero photo, then pinned stops that
 zoom through its own photo journey, a calm-scroll card for long parts (quote builder, FAQ),
 and a closing stop. Copy marked DRAFT in comments is new wording for Shila to approve.
@@ -60,7 +60,7 @@ PAGES = {
                  ('Every guest gets a different answer', 'Guest communication that sends itself, on time.'),
                  ('Nothing happens unless you&rsquo;re there', 'SOPs so your team knows what to do.')],
           cta=('#quote', 'Build your quote &darr;')),
-     dict(kind='steps', eyebrow='How it works', h2='Audit, plan, build, hand over.',
+     dict(kind='steps', rows=True, eyebrow='How it works', h2='',
           steps=[('Audit', 'How the pieces you chose are handled today, so nothing is built on guesswork.'),
                  ('Plan', 'What needs to change, the cost and the flow, agreed before anything is built.'),
                  ('Build', 'A connected version of each piece, tested so it all works together.'),
@@ -309,7 +309,7 @@ def _viewer():
 VIEWER_HTML = _viewer()
 ME = ('<div class="svme"><img src="assets/img/shila-avatar.jpg" alt="Shila Kandiah" width="56" height="56" loading="lazy">'
       '<p><b>Shila Kandiah, Retreat Operations Director.</b> 10 years in business operations management, now focused entirely on boutique wellness hospitality. On-site across Central America, remote worldwide. '
-      '<a href="/preview/zoom.html#about">Read my story &rarr;</a></p></div>')
+      '<a href="/preview/#about">Read my story &rarr;</a></p></div>')
 
 OTHERS = {
  'foundation-sprint': ('Foundation Sprint', 'The systems behind a smooth stay, built piece by piece: bookings, payments, guest communication and your numbers.', 'From $100 &middot; build your own quote'),
@@ -327,7 +327,7 @@ READING = {
 def more_html(slug, pg):
     me = ('<div class="svbio"><img src="assets/img/shila-avatar.jpg" alt="Shila Kandiah" width="120" height="120" loading="lazy">'
           '<div><p class="label">Who you&rsquo;ll work with</p><p class="svbio-t"><b>Shila Kandiah, Retreat Operations Director.</b> 10 years in business operations management, now focused entirely on boutique wellness hospitality. On-site across Central America, remote worldwide.</p>'
-          '<p class="svbio-l"><a href="/preview/zoom.html#about">Read my story &rarr;</a><a href="/preview/zoom.html#testimonials">See client results &rarr;</a></p></div></div>')
+          '<p class="svbio-l"><a href="/preview/#about">Read my story &rarr;</a><a href="/preview/#testimonials">See client results &rarr;</a></p></div></div>')
     cards = ''.join(f'<a class="svother" href="/preview/svc/{k}.html"><b>{n}</b><p>{d}</p><span>{pr} &rarr;</span></a>' for k, (n, d, pr) in OTHERS.items() if k != slug)
     others = f'<div class="svothers-w"><p class="label">Other services</p><h2 class="title">Need something different?</h2><div class="svothers">{cards}</div></div>'
     rd = ''
@@ -343,7 +343,7 @@ def demo_html(kind):
             ('Coordinator', 'Retreat coordination'), ('Back Office', 'Invoices and records')])
         srcs = ''.join(f'<div class="dm-src">{x}</div>' for x in ['Email', 'WhatsApp', 'Booking sites', 'Retreat leaders'])
         return ('<div class="dm" data-demo="concierge">'
-                '<div class="dm-top"><div class="dm-id"><i class="dm-crest" aria-hidden="true">CC</i><b>Casa Ceiba Retreat</b><span>Overseen by your Retreat Operations Director</span></div>'
+                '<div class="dm-top"><div class="dm-id"><i class="dm-crest" aria-hidden="true">W</i><b>Wairua Retreat</b><span>Overseen by your Retreat Operations Director</span></div>'
                 '<div class="dm-time"><span class="dm-live">running</span><span class="dm-clock">Mon 00:00</span></div>'
                 f'<div class="dm-scrub"><i class="dm-knob"></i>{days}</div></div>'
                 '<div class="dm-kpis"><div class="dm-kpi"><span>Messages handled</span><b>0</b></div>'
@@ -351,7 +351,7 @@ def demo_html(kind):
                 '<div class="dm-kpi"><span>Pending owner approval</span><b>0</b></div>'
                 '<div class="dm-kpi dm-kpi--acc"><span>Owner hours back</span><b>0 h</b></div></div>'
                 f'<div class="dm-flow"><div class="dm-srcs"><p>Messages come in</p>{srcs}</div><div class="dm-arrow" aria-hidden="true"></div>'
-                '<div class="dm-team"><div class="dm-hub"><b>Casa Ceiba&rsquo;s Concierge Ops team</b></div>'
+                '<div class="dm-team"><div class="dm-hub"><b>Wairua&rsquo;s Concierge Ops team</b></div>'
                 f'<div class="dm-roles">{roles}</div></div></div>'
                 '<div class="dm-bottom"><div class="dm-qw"><p>Pending owner approval</p><div class="dm-q"></div><small>Pricing and special requests go to the owner.</small></div>'
                 '<div class="dm-log"><p>Activity</p><ul></ul></div></div></div>')
@@ -360,7 +360,7 @@ def demo_html(kind):
         kp = ''.join(f'<div class="dm-kpi"><span>{x}</span><b>&ndash;</b></div>' for x in
                      ['Occupancy', 'ADR', 'RevPAR', 'Cost per occupied room', 'Break-even occupancy', 'Net cash flow'])
         return ('<div class="dm dm--dir" data-demo="director">'
-                '<div class="dm-top"><div class="dm-id"><i class="dm-crest" aria-hidden="true">CC</i><b>Casa Ceiba Retreat</b><span>Prepared monthly by your Retreat Operations Director</span></div>'
+                '<div class="dm-top"><div class="dm-id"><i class="dm-crest" aria-hidden="true">W</i><b>Wairua Retreat</b><span>Prepared monthly by your Retreat Operations Director</span></div>'
                 '<div class="dm-time"><span class="dm-live">monthly</span><span class="dm-clock">Jan report</span></div>'
                 f'<div class="dm-scrub"><i class="dm-knob"></i>{months}</div></div>'
                 f'<div class="dm-kpis dm-kpis--6">{kp}</div>'
@@ -381,7 +381,7 @@ def demo_html(kind):
         nodes = ''.join(f'<button type="button" class="fx-n fx-n{i}" data-i="{i}" data-bl="{a}" data-bpr="{b}" data-al="{c}" data-at="{d}" data-q="{q}" data-pn="{pn}" data-pr="{pr}"><span class="fx-l">{a}</span><span class="fx-s">{c}</span></button>'
                         for i, (k, a, b, c, d, q, pn, pr) in enumerate(items))
         return ('<div class="fx" data-demo="foundation">'
-                '<div class="fx-head"><div class="fx-brand"><i class="fx-mark" aria-hidden="true"></i><b>Casa Ceiba Retreat</b><span>An example venue</span></div>'
+                '<div class="fx-head"><div class="fx-brand"><i class="fx-mark" aria-hidden="true"></i><b>Wairua Retreat</b><span>An example venue</span></div>'
                 '<div class="fx-stat"><span>Places to check</span><b class="fx-a">6</b></div>'
                 '<div class="fx-stat"><span>Steps done by hand</span><b class="fx-b">9</b></div>'
                 '<div class="fx-stat"><span>Owner hours on admin / week</span><b class="fx-c">14</b></div></div>'
@@ -403,7 +403,7 @@ def proof_card(key):
 
 def stop_html(st, pg, i):
     k = st['kind']; sid = f' id="{st["id"]}"' if st.get('id') else ''
-    head = lambda: f'<div class="svh"><p class="eyebrow">{st["eyebrow"]}</p><h2>{st["h2"]}</h2>' + (f'<p class="svsub">{st["sub"]}</p>' if st.get('sub') else '') + '</div>'
+    head = lambda: f'<div class="svh"><p class="eyebrow">{st["eyebrow"]}</p>' + (f'<h2>{st["h2"]}</h2>' if st.get('h2') else '') + (f'<p class="svsub">{st["sub"]}</p>' if st.get('sub') else '') + '</div>'
     if k == 'signs':
         if st.get('style') == 'fromto':
             body = ('<div class="svft"><div class="svft-h"><span>Today</span><span></span><span>' + st.get('with_', 'With Concierge Ops') + '</span></div>'
@@ -417,7 +417,7 @@ def stop_html(st, pg, i):
         cls = 'svstop sv-center sv-ftstop' if st.get('style') == 'fromto' else 'svstop sv-left'
     elif k == 'steps':
         inner = head() + '<ol class="svsteps">' + ''.join(f'<li><span class="svn{" svn--d" if len(x) > 2 else ""}">{x[2] if len(x) > 2 else f"{n+1:02d}"}</span><b>{x[0]}</b><p>{x[1]}</p></li>' for n, x in enumerate(st['steps'])) + '</ol>' + (f'<p class="svnote">{st["note"]}</p>' if st.get('note') else '')
-        cls = 'svstop sv-card'
+        cls = 'svstop sv-card' + (' sv-rows' if st.get('rows') else '')
     elif k == 'points':
         inner = head() + '<div class="svpoints">' + ''.join(f'<div class="svpt"><b>{a}</b><p>{b}</p></div>' for a, b in st['points']) + '</div>'
         cls = 'svstop sv-card'
@@ -531,15 +531,15 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=24">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=25">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=5" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
-    page = page.replace('href="/preview/zoom.html#', 'href="/preview/zoom.html#')
+    page = page.replace('href="/preview/#', 'href="/preview/#')
     os.makedirs('preview/svc', exist_ok=True)
     open(f'preview/svc/{slug}.html', 'w').write(page)
 
 def main():
-    s = open('preview/zoom.html').read()
+    s = open('preview/index.html').read()
     a = s.index('</head>') + len('</head>')
     shell_head = s[:a]
     w = s.index('<div class="zworld"')
