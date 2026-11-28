@@ -156,7 +156,7 @@
       $(b, '.fx-pk').textContent = view ? 'After the Sprint' : 'Before';
       $(b, '.fx-pn').textContent = view ? n.dataset.al : n.dataset.bl;
       $(b, '.fx-pt').textContent = view ? n.dataset.at : n.dataset.bpr;
-      $(b, '.fx-pb b').textContent = n.dataset.pn; $(b, '.fx-pb span').textContent = '· ' + n.dataset.pr;
+      $(b, '.fx-pb b').textContent = n.dataset.pn; $(b, '.fx-pb span').textContent = n.dataset.pr.charAt(0).toUpperCase() + n.dataset.pr.slice(1);
       $(b, '.fx-pb').style.visibility = view ? 'visible' : 'hidden';
       var add = $(b, '.fx-add'), box = document.getElementById('qbc_' + n.dataset.q);
       var inq = view && box && box.checked;
