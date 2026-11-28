@@ -120,6 +120,72 @@
     onScreen(b, function (vis) { playing = vis; last = 0; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(step); });
   }
 
+
+  /* ---------- Foundation Sprint: six scattered tools become one connected flow ---------- */
+  function foundation(b) {
+    var ns = $$(b, '.fx-n'), tabs = $$(b, '.fx-tab'), svg = $(b, '.fx-lines'), field = $(b, '.fx-field');
+    var view = 0, cur = 0, touched = false;
+    var ST = [[6, 9, 14], [1, 2, 5]];
+    var BEFORE = [[6, 10], [58, 4], [30, 40], [70, 46], [8, 70], [48, 76]];
+    var AFTER = [[4, 14], [36, 14], [68, 14], [68, 64], [36, 64], [4, 64]];
+    function place() {
+      var P = view ? AFTER : BEFORE;
+      ns.forEach(function (n, i) { n.style.left = P[i][0] + '%'; n.style.top = P[i][1] + '%'; });
+      setTimeout(lines, 620); lines();
+    }
+    function centers() {
+      var r = field.getBoundingClientRect();
+      return ns.map(function (n) { var q = n.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; });
+    }
+    function lines() {
+      var r = field.getBoundingClientRect(), c = centers(), d = '';
+      svg.setAttribute('viewBox', '0 0 ' + Math.round(r.width) + ' ' + Math.round(r.height));
+      if (view) { d = c.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(0) + ' ' + p[1].toFixed(0); }).join(''); svg.innerHTML = '<path class="fx-flow" d="' + d + '"/>'; }
+      else {
+        var pairs = [[0, 3], [1, 4], [2, 5], [0, 4], [3, 5], [1, 2]];
+        svg.innerHTML = pairs.map(function (pq) { var a = c[pq[0]], z = c[pq[1]], mx = (a[0] + z[0]) / 2 + (pq[0] % 2 ? 40 : -40), my = (a[1] + z[1]) / 2 + (pq[1] % 2 ? -30 : 30);
+          return '<path class="fx-mess" d="M' + a[0].toFixed(0) + ' ' + a[1].toFixed(0) + ' Q' + mx.toFixed(0) + ' ' + my.toFixed(0) + ' ' + z[0].toFixed(0) + ' ' + z[1].toFixed(0) + '"/>'; }).join('');
+      }
+    }
+    function stats() {
+      var e = $$(b, '.fx-stat b'); e.forEach(function (x, i) { x.textContent = ST[view][i]; });
+    }
+    function select(i) {
+      cur = i; var n = ns[i];
+      ns.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+      $(b, '.fx-pk').textContent = view ? 'After the Sprint' : 'Before';
+      $(b, '.fx-pn').textContent = view ? n.dataset.al : n.dataset.bl;
+      $(b, '.fx-pt').textContent = view ? n.dataset.at : n.dataset.bpr;
+      $(b, '.fx-pb b').textContent = n.dataset.pn; $(b, '.fx-pb span').textContent = '· ' + n.dataset.pr;
+      $(b, '.fx-pb').style.visibility = view ? 'visible' : 'hidden';
+      var add = $(b, '.fx-add'), box = document.getElementById('qbc_' + n.dataset.q);
+      var inq = view && box && box.checked;
+      add.textContent = !view ? 'See the fix \u2192' : inq ? 'In your quote \u2713' : 'Add to my quote';
+      add.classList.toggle('in', !!inq);
+    }
+    function setView(v) {
+      view = v; b.classList.toggle('after', !!v);
+      tabs.forEach(function (t, j) { t.classList.toggle('on', j === v); t.setAttribute('aria-selected', j === v); });
+      place(); stats(); select(cur);
+    }
+    tabs.forEach(function (t, j) { t.addEventListener('click', function () { setView(j); }); });
+    ns.forEach(function (n, i) {
+      n.addEventListener('click', function () { touched = true; select(i); });
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) n.addEventListener('mouseenter', function () { touched = true; select(i); });
+    });
+    $(b, '.fx-next').addEventListener('click', function () { select((cur + 1) % ns.length); });
+    $(b, '.fx-add').addEventListener('click', function (e) {
+      if (!view) { e.preventDefault(); setView(1); return; }
+      var box = document.getElementById('qbc_' + ns[cur].dataset.q);
+      if (box && !box.checked) box.click();
+      select(cur);
+    });
+    window.addEventListener('resize', lines);
+    setView(0); select(0);
+    onScreen(b, function (vis) { if (vis) setTimeout(lines, 50); });
+  }
+
+  $$(document, '.fx[data-demo="foundation"]').forEach(foundation);
   $$(document, '.dm[data-demo="concierge"]').forEach(concierge);
   $$(document, '.dm[data-demo="director"]').forEach(director);
 })();

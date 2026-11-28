@@ -43,7 +43,7 @@ FAQ_WORDS = [  # boutique wellness hospitality wording for the FAQ copied from t
 PAGES = {
  'foundation-sprint': dict(
    name='Foundation Sprint', acc='#985033', accd='#7E4029', soft='#F3E4D9', call=CAL + 'foundation-sprint-call',
-   photos=['photo-1754078219069-7565df2033b0', 'photo-1775283537748-4fc2b5fb28c0', 'photo-1791535766539-32200ac0ba30',
+   photos=['photo-1754078219069-7565df2033b0', 'photo-1775283537748-4fc2b5fb28c0', 'photo-1775283537748-4fc2b5fb28c0', 'photo-1791535766539-32200ac0ba30',
            'photo-1777913319909-1d27d36db93e', 'photo-1767324672978-f26a05319e63'],
    hero=dict(eyebrow='Foundation Sprint &middot; systems setup for retreats and boutique hotels',
              h1='A calm stay starts<br><em>behind the scenes.</em>',  # DRAFT idea-led
@@ -51,7 +51,9 @@ PAGES = {
              aud='For retreat centers, eco-lodges, boutique hotels and resorts.',
              price=None, jump=('#quote', 'Build your quote &darr;')),
    stops=[
-     dict(kind='signs', eyebrow='Is this you?', h2='When the business runs on memory, everything waits for you.',  # DRAFT
+     dict(kind='demo', demo='foundation', eyebrow='Before and after', h2='Six places to check, <em>or one connected flow.</em>',  # DRAFT
+          note='An example venue. Tap or hover over any piece to see what changes, then add it to your quote.'),  # DRAFT
+     dict(kind='signs', style='fromto', with_='With the Foundation Sprint', eyebrow='Is this you?', h2='When the business runs on memory, everything waits for you.',  # DRAFT
           sub='Each piece of the Foundation Sprint replaces a gap like these with a system.',  # DRAFT
           cards=[('Bookings live in your inbox and your head', 'One booking flow, from inquiry to confirmed booking to payment.'),
                  ('You can&rsquo;t tell if last month made money', 'Numbers you can see at a glance.'),
@@ -367,6 +369,27 @@ def demo_html(kind):
                 + ''.join(f'<line x1="20" x2="580" y1="{180 - (v - 40) * 160 / 30:.0f}" y2="{180 - (v - 40) * 160 / 30:.0f}" class="g"/><text x="0" y="{184 - (v - 40) * 160 / 30:.0f}">{v}</text>' for v in (40, 50, 60, 70))
                 + '<path class="dm-be" d=""/><path class="dm-occ" d=""/><circle class="dm-dot" r="6" cx="20" cy="180"/></svg></div>'
                 '<div class="dm-log"><p>Decisions and follow-through</p><ul></ul></div></div></div>')
+    if kind == 'foundation':
+        items = [  # key, before label, before problem, after step, after text, quote piece id, piece name, price
+            ('inq', 'Inbox and DMs', 'Inquiries wait until you have a free evening.', 'Inquiry', 'A form and auto-replies, so every inquiry gets an answer straight away.', 'sales', 'Sales process', 'from $400'),
+            ('bk', 'Spreadsheet', 'Bookings typed in twice, and double bookings slip through.', 'Booking', 'Booking sites two-way synced into one calendar, so you never double-book.', 'book', 'Booking sites setup', '$100'),
+            ('pay', 'Bank app', 'Deposits checked by hand, one transfer at a time.', 'Payment', 'Deposits and payments requested, confirmed and tracked automatically.', 'sales', 'Sales process', 'from $400'),
+            ('msg', 'WhatsApp threads', 'Guest details scattered across chats.', 'Guest messages', 'Pre-arrival, reminders and follow-ups that send themselves, on time.', 'comm', 'Guest communication', '$150'),
+            ('num', 'Notebook', 'Last month&rsquo;s numbers are a guess.', 'Your numbers', 'What came in and went out, in one view, every month.', 'fin', 'Financial tracking', '$150'),
+            ('team', 'Your memory', 'Nothing happens unless you&rsquo;re there.', 'Your team', 'Written SOPs, so your team knows what to do without asking.', 'sop', 'SOPs for your team', '$300'),
+        ]
+        nodes = ''.join(f'<button type="button" class="fx-n fx-n{i}" data-i="{i}" data-bl="{a}" data-bpr="{b}" data-al="{c}" data-at="{d}" data-q="{q}" data-pn="{pn}" data-pr="{pr}"><span class="fx-l">{a}</span><span class="fx-s">{c}</span></button>'
+                        for i, (k, a, b, c, d, q, pn, pr) in enumerate(items))
+        return ('<div class="fx" data-demo="foundation">'
+                '<div class="fx-head"><div class="fx-brand"><i class="fx-mark" aria-hidden="true"></i><b>Casa Ceiba Retreat</b><span>An example venue</span></div>'
+                '<div class="fx-stat"><span>Places to check</span><b class="fx-a">6</b></div>'
+                '<div class="fx-stat"><span>Steps done by hand</span><b class="fx-b">9</b></div>'
+                '<div class="fx-stat"><span>Owner hours on admin / week</span><b class="fx-c">14</b></div></div>'
+                '<div class="fx-tabs" role="tablist"><button type="button" class="fx-tab on" data-v="0">Before</button><button type="button" class="fx-tab" data-v="1">After the Sprint</button></div>'
+                '<div class="fx-body"><div class="fx-field"><svg class="fx-lines" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"></svg>' + nodes + '</div>'
+                '<div class="fx-panel" aria-live="polite"><p class="fx-pk">Before</p><h3 class="fx-pn"></h3><p class="fx-pt"></p>'
+                '<p class="fx-pb">Built by <b></b> <span></span></p>'
+                '<div class="fx-pact"><a class="fx-add" href="#quote">Add to my quote</a><button type="button" class="fx-next">Next &rarr;</button></div></div></div></div>')
     return ''
 
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
@@ -383,7 +406,7 @@ def stop_html(st, pg, i):
     head = lambda: f'<div class="svh"><p class="eyebrow">{st["eyebrow"]}</p><h2>{st["h2"]}</h2>' + (f'<p class="svsub">{st["sub"]}</p>' if st.get('sub') else '') + '</div>'
     if k == 'signs':
         if st.get('style') == 'fromto':
-            body = ('<div class="svft"><div class="svft-h"><span>Today</span><span></span><span>With Concierge Ops</span></div>'
+            body = ('<div class="svft"><div class="svft-h"><span>Today</span><span></span><span>' + st.get('with_', 'With Concierge Ops') + '</span></div>'
                     + ''.join(f'<div class="svft-r"><p class="svft-a">{a}</p><span class="svft-ar" aria-hidden="true">&rarr;</span><p class="svft-b">{b}</p></div>' for a, b in st['cards']) + '</div>')
         elif st.get('cards'):
             body = '<div class="svsigns">' + ''.join(f'<div class="svsign"><p class="svp">{a}</p><p class="svfix">{b}</p></div>' for a, b in st['cards']) + '</div>'
@@ -508,8 +531,8 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=23">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=2" defer></script>', shell_foot)
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=24">\n</head>')
+    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=5" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/zoom.html#', 'href="/preview/zoom.html#')
     os.makedirs('preview/svc', exist_ok=True)

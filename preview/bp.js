@@ -1,7 +1,7 @@
 /* Homepage Blueprint board: an example venue's eight area scores across three steps (audit, fixes, result),
    tap any area for what fixes it, and mark the ones that sound like yours. */
 (function () {
-  var b = document.querySelector('[data-bp]'); if (!b) return;
+  var b = document.querySelector('.bx[data-bp]'); if (!b) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return b.querySelector(s); };
   var bs = [].slice.call(b.querySelectorAll('.bx-b')), steps = [].slice.call(b.querySelectorAll('.bx-step'));
