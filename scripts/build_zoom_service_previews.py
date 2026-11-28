@@ -121,14 +121,14 @@ PAGES = {
            'photo-1567491634123-460945ea86dd', 'photo-1730815252343-f80770ec8eaa', 'photo-1791535771068-e0fa043957dc', 'photo-1788690732470-7a72a0a34d96'],
    hero=dict(eyebrow='Fractional Retreat Operations Director &middot; fractional COO for boutique wellness hospitality',
              h1='Grow on numbers<br><em>you can trust.</em>',  # approved
-             promise='Occupancy, ADR, cost per occupied room and cash flow, tracked every month and turned into your next move. Senior leadership, without a full-time hire.',  # approved
+             promise='Your numbers, tracked every month and turned into your next move.',  # DRAFT shorter
              aud='For retreat centers, eco-lodges, boutique hotels and resorts.',
              price=None, jump=('#tiers', 'Compare packages &darr;')),
    stops=[
      dict(kind='demo', demo='director', eyebrow='The numbers', h2='Performance is more <em>than occupancy.</em>',
           sub='A full calendar doesn&rsquo;t always translate into a healthy bottom line. I connect financial performance with the operational realities behind it, helping owners understand what is driving results and where changes can make the greatest difference.',
           note='For exclusive-use or package-based retreats, the measures are shaped around your business model.'),
-     dict(kind='signs', eyebrow='Who it&rsquo;s for', h2='When the business needs another level of leadership.',
+     dict(kind='signs', style='fit', eyebrow='Who it&rsquo;s for', h2='When the business needs another level of leadership.',
           sub='Not every retreat needs a full-time operations director. But as a property develops, the decisions become more complex, and the need for experienced oversight becomes more important. This partnership may be right for you if:',
           list=['Your property is operating, but performance isn&rsquo;t where it should be.',
                 'You have a capable team that needs clearer direction, accountability, or coordination.',
@@ -146,7 +146,8 @@ PAGES = {
           label='How we work together', title='Choose the level of leadership your venue needs.',
           lead='I lead your department teams, coordinate retreat delivery, and follow through on the improvements we agree on. Choose how much responsibility you want me to take on.',
           cols=[('Essential', 'Operations leadership', '$1,800', 'I manage your department leads directly so your team knows what needs to happen before, during, and after each retreat.', None,
-                 ['Departments I can lead include kitchen, housekeeping, maintenance, and guest care.',
+                 ['A one-page monthly numbers snapshot: occupancy, revenue and cash, from your existing records.',  # DRAFT new
+                  'Departments I can lead include kitchen, housekeeping, maintenance, and guest care.',
                   'I set priorities and clarify responsibilities with department leads, check in typically every two weeks, and improve the handoffs and procedures your team relies on to deliver retreats.',
                   'Retreat readiness, including rooming, meals, logistics, and team briefings and debriefs.',
                   'Guest experience oversight during retreats. I set service expectations with department leads, follow up on guest and organiser concerns, and coordinate fixes with the team and vendors.',
@@ -408,13 +409,15 @@ def stop_html(st, pg, i):
         if st.get('style') == 'fromto':
             body = ('<div class="svft"><div class="svft-h"><span>Today</span><span></span><span>' + st.get('with_', 'With Concierge Ops') + '</span></div>'
                     + ''.join(f'<div class="svft-r"><p class="svft-a">{a}</p><span class="svft-ar" aria-hidden="true">&rarr;</span><p class="svft-b">{b}</p></div>' for a, b in st['cards']) + '</div>')
+        elif st.get('style') == 'fit':
+            body = '<ul class="svfit">' + ''.join(f'<li><i aria-hidden="true"></i>{x}</li>' for x in st['list']) + '</ul>'
         elif st.get('cards'):
             body = '<div class="svsigns">' + ''.join(f'<div class="svsign"><p class="svp">{a}</p><p class="svfix">{b}</p></div>' for a, b in st['cards']) + '</div>'
         else:
             body = '<ul class="svlist">' + ''.join(f'<li>{x}</li>' for x in st['list']) + '</ul>'
         cta = f'<a class="btn svcta" href="{st["cta"][0]}">{st["cta"][1]}</a>' if st.get('cta') else ''
         inner = head() + body + cta
-        cls = 'svstop sv-center sv-ftstop' if st.get('style') == 'fromto' else 'svstop sv-left'
+        cls = 'svstop sv-center sv-ftstop' if st.get('style') in ('fromto', 'fit') else 'svstop sv-left'
     elif k == 'steps':
         inner = head() + '<ol class="svsteps">' + ''.join(f'<li><span class="svn{" svn--d" if len(x) > 2 else ""}">{x[2] if len(x) > 2 else f"{n+1:02d}"}</span><b>{x[0]}</b><p>{x[1]}</p></li>' for n, x in enumerate(st['steps'])) + '</ol>' + (f'<p class="svnote">{st["note"]}</p>' if st.get('note') else '')
         cls = 'svstop sv-card' + (' sv-rows' if st.get('rows') else '')
@@ -531,7 +534,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=27">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=28">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=7" defer></script>', shell_foot)
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')

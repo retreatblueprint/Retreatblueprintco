@@ -894,3 +894,44 @@
 .fx-pb b { font-weight: 600; } .fx-pb span { white-space: nowrap; }
 @media (max-width: 760px) { .fx-pb small { font-size: .58rem; } }
 .fx-pb span { display: block; margin-top: .1rem; color: #44503F; }
+/* v28: Director, fit list card, oversee panel card, sage report board */
+.svfit { list-style: none; margin: 0 auto; padding: 6px clamp(16px, 2.4vw, 28px); max-width: 880px; width: 100%; background: rgba(251,248,241,.96); border-radius: 22px; box-shadow: 0 24px 60px rgba(0,20,30,.3); text-align: left; }
+.svfit li { position: relative; padding: clamp(11px, 1.8vh, 15px) 0 clamp(11px, 1.8vh, 15px) 36px; border-bottom: 1px solid rgba(110,84,52,.12); font: 500 clamp(.98rem, 1.3vw, 1.12rem)/1.4 var(--serif); color: #22190F; }
+.svfit li:last-child { border-bottom: 0; }
+.svfit li i { position: absolute; left: 0; top: 50%; margin-top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+.svpanel { background: rgba(251,248,241,.96) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,20,30,.3); padding: 6px clamp(10px, 1.6vw, 18px) !important; overflow: hidden; }
+.svpanel > div { border-color: rgba(110,84,52,.14) !important; }
+.svpanel > div:nth-last-child(-n+2) { border-bottom: 0; }
+.svpanel b { color: #22190F; text-shadow: none; } .svpanel b::before { background: var(--acc); }
+.svpanel p { color: #4A3F34; text-shadow: none; }
+@media (max-width: 760px) {
+  .svfit { padding: 4px 14px; border-radius: 16px; } .svfit li { font-size: .9rem; padding: 11px 0 11px 30px; } .svfit li i { width: 18px; height: 18px; margin-top: -9px; background-size: 11px; }
+  .svpanel { border-radius: 16px; padding: 2px 14px !important; } .svpanel > div:nth-last-child(2) { border-bottom: 1px solid rgba(110,84,52,.14); }
+}
+@media (max-width: 760px) and (max-height: 700px) { .svfit li { font-size: .82rem; padding: 8px 0 8px 28px; } }
+/* Director report board in the soft sage style */
+.dm--dir { --ink: #1E2421; --mut: #7C857F; --sage: #8FA58C; --sage-d: #4F6B53; --hair: rgba(30,36,33,.08);
+  background: linear-gradient(160deg, #F3F4F1 0%, #E6EAE4 100%); border: 0; border-radius: 26px; color: var(--ink); font-family: var(--sans); box-shadow: 0 30px 70px rgba(0,20,30,.32), inset 0 1px 0 rgba(255,255,255,.8); }
+.dm--dir .dm-top { border-bottom: 0; }
+.dm--dir .dm-crest { border: 0; box-shadow: 0 0 0 4px rgba(143,165,140,.18); background: radial-gradient(circle at 35% 35%, #C8D5C3, var(--sage) 70%); color: transparent; width: 26px; height: 26px; }
+.dm--dir .dm-id { padding-left: 38px; }
+.dm--dir .dm-id b { font: 500 .98rem/1.2 var(--sans); }
+.dm--dir .dm-id span { text-transform: none; letter-spacing: 0; font-size: .7rem; color: var(--mut); }
+.dm--dir .dm-live { border-color: transparent; background: rgba(30,36,33,.06); color: var(--ink); letter-spacing: .08em; }
+.dm--dir .dm-live::before { background: var(--sage-d); }
+.dm--dir .dm-clock { font: 400 1.15rem/1 var(--sans); }
+.dm--dir .dm-scrub::before { background: rgba(30,36,33,.1); }
+.dm--dir .dm-knob { background: var(--ink); box-shadow: 0 0 0 4px rgba(30,36,33,.1); }
+.dm--dir .dm-kpi, .dm--dir .dm-kpi:first-child { background: rgba(255,255,255,.6); }
+.dm--dir .dm-kpi span { text-transform: none; letter-spacing: 0; font-size: .68rem; color: var(--mut); }
+.dm--dir .dm-kpi b { font: 300 clamp(1.5rem, 2.3vw, 2rem)/1 var(--sans); letter-spacing: -.03em; }
+.dm--dir .dm-kpi.neg b { color: #B07A3E; }
+.dm--dir .dm-main { gap: 14px; }
+.dm--dir .dm-chart { background: rgba(255,255,255,.6); border: 0; border-radius: 18px; padding: 12px 14px; }
+.dm--dir .dm-log { background: linear-gradient(170deg, #D6E0D2 0%, #BFCEBB 100%); border: 0; border-radius: 18px; padding: 12px 14px; }
+.dm--dir .dm-chart p, .dm--dir .dm-log p { text-transform: none; letter-spacing: 0; font-size: .7rem; color: #56645A; }
+.dm--dir .dm-log time { color: #56645A; } .dm--dir .dm-log li { color: var(--ink); }
+.dm--dir .dm-occ { stroke: var(--sage-d); } .dm--dir .dm-be { stroke: #C9965A; } .dm--dir .dm-dot { fill: var(--sage-d); }
+.dm--dir .dm-chart p i { background: var(--sage-d); } .dm--dir .dm-chart p i.l2 { background: repeating-linear-gradient(90deg, #C9965A 0 4px, transparent 4px 7px); }
+.dm--dir .dm-chart .g { stroke: rgba(30,36,33,.08); } .dm--dir .dm-chart text { fill: var(--mut); }
+@media (max-width: 760px) { .dm--dir { border-radius: 18px; } .dm--dir .dm-kpi, .dm--dir .dm-kpi:first-child { border-radius: 10px; } .dm--dir .dm-chart { border-bottom: 0; padding: 8px 10px; } .dm--dir .dm-id span { white-space: nowrap; font-size: .6rem; } }
