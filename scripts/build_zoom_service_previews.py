@@ -320,8 +320,8 @@ ME = ('<div class="svme"><img src="assets/img/shila-avatar.jpg" alt="Shila Kandi
 
 OTHERS = {
  'foundation-sprint': ('Foundation Sprint', 'The systems behind a smooth stay, built piece by piece: bookings, payments, guest communication and your numbers.', 'From $100 &middot; build your own quote'),
- 'concierge-ops': ('Concierge Ops', 'Every inquiry and guest message answered in your voice, so guests feel looked after from the first email.', 'From $250 USD / month'),
- 'fractional-operations-director': ('Fractional Retreat Operations Director', 'Your part-time operations director for the guest experience, the numbers, the team and the systems.', 'From $1,800 USD / month'),
+ 'concierge-ops': ('Concierge Ops', 'From first inquiry to final invoice: inquiries, guests, coordination and invoices, handled in your voice.', 'From $250 USD / month'),
+ 'fractional-operations-director': ('Fractional Retreat Operations Director', 'Monthly reports on occupancy, rates, costs and cash flow, turned into your next move.', 'From $1,800 USD / month'),
  'growth-marketing': ('Growth Marketing', 'Strategy, content and outreach so the right guests find your property, trust it and book.', 'From $500 USD / month'),
  'buying-a-retreat': ('Buying a retreat?', 'Pre-purchase review and your first 90 days.', 'From $1,200 USD'),
 }
@@ -559,6 +559,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
     head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=34">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=8" defer></script>', shell_foot)
+    shell_nav = shell_nav.replace('<a href="/preview/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/preview/" class="nav-link">Home')
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
     os.makedirs('preview/svc', exist_ok=True)

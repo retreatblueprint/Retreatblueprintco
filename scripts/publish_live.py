@@ -88,6 +88,8 @@ def service(slug):
     faq = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_items(slug)]}
     ld = {'@context': 'https://schema.org', '@graph': [svc, faq]}
     s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
+    # service pages: Home goes to the homepage (the homepage's own link only scrolls to the top)
+    s = s.replace('<a href="/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/" class="nav-link">Home')
     s = common(s)
     open(f'{slug}.html', 'w', encoding='utf-8').write(s)
     print('published', slug + '.html')
