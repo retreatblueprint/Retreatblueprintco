@@ -581,7 +581,7 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
     head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=35">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=3" defer></script><script src="preview/svdemo.js?v=9" defer></script>', shell_foot)
+    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=4" defer></script><script src="preview/svdemo.js?v=9" defer></script>', shell_foot)
     shell_nav = shell_nav.replace('<a href="/preview/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/preview/" class="nav-link">Home')
     page = head + shell_nav + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')

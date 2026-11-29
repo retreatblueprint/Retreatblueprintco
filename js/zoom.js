@@ -57,7 +57,7 @@
       var kin = stops.map(function (sp) { return seg(y, sp.a, sp.b); });
       var kout = stops.map(function (sp) { return sp.out === Infinity ? 0 : seg(y, sp.out, sp.out + vh * .3); });
       stops.forEach(function (sp, i) {
-        slide(sp.kids, y, sp.a, sp.b, kout[i]);
+        slide(sp.kids, y, sp.a, sp.a + (sp.b - sp.a) * .65, kout[i]);  // land well before the snap point
         sp.wrap.style.visibility = kin[i] * (1 - kout[i]) < .01 ? 'hidden' : '';
       });
       // each stop's photo fades in over the last; the outgoing photo keeps drifting closer

@@ -59,7 +59,7 @@
     var kout = stops.map(function (sp) { return sp.out === Infinity ? 0 : seg(y, sp.out, sp.out + vh * .3); });
     stops.forEach(function (sp, i) {
       if (sp.flow) return;
-      slide(sp.kids, y, sp.a, sp.b, kout[i]);
+      slide(sp.kids, y, sp.a, sp.a + (sp.b - sp.a) * .65, kout[i]);  // land well before the snap point, so phones always stop on a readable screen
       sp.wrap.style.visibility = kin[i] * (1 - kout[i]) < .01 ? 'hidden' : '';
     });
     // photos: hero photo drifts in as the first stop arrives; each later stop's photo fades in over the last
