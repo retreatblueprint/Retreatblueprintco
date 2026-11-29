@@ -12,7 +12,7 @@ import json, re, shutil, html as H
 
 ASSETS = {'preview/zoom.css': 'css/zoom.css', 'preview/svc.css': 'css/svc.css', 'preview/zoom.js': 'js/zoom.js',
           'preview/svc.js': 'js/svc.js', 'preview/svdemo.js': 'js/svdemo.js', 'preview/bp.js': 'js/bp.js'}
-VER = '2026-11-29a'
+VER = '2026-11-29b'
 SLUGS = ['foundation-sprint', 'concierge-ops', 'fractional-operations-director', 'growth-marketing', 'buying-a-retreat']
 UMAMI = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="cfc183e2-a82d-4efb-9e96-f9599b56f316" '
          'data-domains="retreatblueprintco.com"></script>')

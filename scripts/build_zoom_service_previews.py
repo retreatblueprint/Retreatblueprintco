@@ -189,7 +189,7 @@ PAGES = {
                  ('Inquiries come in waves, then stop', 'A steady pipeline from outreach, follow-ups and a lead generator.')],
           cta=('#levels', 'Choose your level &darr;')),
      dict(kind='flow', id='levels', faq=False, tiers=None, extra_html='@@GROWTHLEVELS@@'),
-     dict(kind='steps', eyebrow='How it starts', h2='From first call to campaigns going out.',
+     dict(kind='steps', rows=True, eyebrow='How it starts', h2='From first call to campaigns going out.',
           steps=[('Free call', 'Your guests, your goals, and what&rsquo;s worked so far.'),
                  ('Strategy', 'Positioning, channels and a content plan.'),
                  ('Launch', 'Content, campaigns and outreach going out, reviewed month to month.')]),
@@ -580,10 +580,11 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=35">\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=36">\n</head>')
     foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=4" defer></script><script src="preview/svdemo.js?v=9" defer></script>', shell_foot)
     shell_nav = shell_nav.replace('<a href="/preview/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/preview/" class="nav-link">Home')
-    page = head + shell_nav + world + foot
+    nav_here = shell_nav.replace(f'<a href="/preview/svc/{slug}.html">', f'<a href="/preview/svc/{slug}.html" aria-current="page">').replace('<div class="nav-dd" data-dd>', '<div class="nav-dd is-current" data-dd>')
+    page = head + nav_here + world + foot
     page = page.replace('href="/preview/#', 'href="/preview/#')
     os.makedirs('preview/svc', exist_ok=True)
     open(f'preview/svc/{slug}.html', 'w').write(page)

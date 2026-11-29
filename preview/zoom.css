@@ -847,3 +847,8 @@ dialog.astory .aclose { position: sticky; top: 0; float: right; z-index: 2; marg
 }
 .bx-h-d { display: none; }
 @media (hover: hover) and (pointer: fine) { .bx-h-d { display: inline; } .bx-h-t { display: none; } }
+/* nav: services all the same; the page you're on is darker */
+.dd-panel .dd-feature { background: transparent; }
+.dd-panel a[aria-current="page"] { background: #E2DACB; box-shadow: inset 3px 0 0 #6E5434; }
+.dd-panel a[aria-current="page"] b { font-weight: 600; }
+.nav-dd.is-current > .dd-btn { color: inherit; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }

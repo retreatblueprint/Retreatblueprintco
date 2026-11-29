@@ -37,8 +37,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('calendly.com')>-1||h.indexOf('cal.com/')>-1)n='Book a call';else if(h.indexOf('wa.me/')>-1||h.indexOf('whatsapp.com')>-1)n='WhatsApp';else if(h.indexOf('mailto:')===0)n='Email';
 if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,40)})}catch(_){}},true);
 </script>
-<link rel="stylesheet" href="css/zoom.css?v=2026-11-29a">
-<link rel="stylesheet" href="css/svc.css?v=2026-11-29a">
+<link rel="stylesheet" href="css/zoom.css?v=2026-11-29b">
+<link rel="stylesheet" href="css/svc.css?v=2026-11-29b">
 <link rel="canonical" href="https://retreatblueprintco.com/foundation-sprint">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Foundation Sprint", "serviceType": "Hospitality systems setup: booking, payments, guest communication and SOPs", "description": "Set up bookings, payments, numbers, guest communication and SOPs for your retreat, eco-lodge or boutique hotel. Build your own quote from $100.", "url": "https://retreatblueprintco.com/foundation-sprint", "provider": {"@type": "ProfessionalService", "@id": "https://retreatblueprintco.com/#business", "name": "Retreat Blueprint Co."}, "areaServed": [{"@type": "Place", "name": "Worldwide"}, {"@type": "Country", "name": "Costa Rica"}, {"@type": "Country", "name": "Panama"}, {"@type": "Country", "name": "Nicaragua"}, {"@type": "Country", "name": "Guatemala"}], "audience": {"@type": "Audience", "audienceType": "Retreat centers, eco-lodges, boutique hotels and resorts"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "A single piece can take days to a couple of weeks. The full build usually takes 1 to 3 months, depending on the scope and the size of your team. The timeline leaves room to hand everything over properly, with training, so your team can run it."}}, {"@type": "Question", "name": "Are software subscriptions included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Booking, payment and other tools are billed to you directly by each provider, so you own every account. I help you choose tools that fit your size and budget."}}, {"@type": "Question", "name": "How is it priced?", "acceptedAnswer": {"@type": "Answer", "text": "Each piece has its own price, and you only pay for the pieces you pick. Use the quote builder above to see your total. Website optimization, the streamline guide and plan (priced on how many apps and tools you use), a fully automated financial tracking system, a larger custom operating system and connecting your tools (priced on how many tools are linked) are confirmed on a free call, because the work depends on what you already have. Choose 3 or more pieces for 10% off, or the full package for 15% off."}}, {"@type": "Question", "name": "Can you work with the tools I already use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I audit before I build, so anything that already works stays, and only the gaps get built or replaced."}}, {"@type": "Question", "name": "Is it remote or on-site?", "acceptedAnswer": {"@type": "Answer", "text": "Remote for retreat properties anywhere in the world. On-site visits are available in Costa Rica, Panama, Nicaragua and Guatemala."}}, {"@type": "Question", "name": "What happens after the build?", "acceptedAnswer": {"@type": "Answer", "text": "Your team runs it from the SOPs and training. If you want ongoing support, the Fractional Retreat Operations Director or Concierge Ops picks up from there."}}]}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cfc183e2-a82d-4efb-9e96-f9599b56f316" data-domains="retreatblueprintco.com"></script>
@@ -62,12 +62,12 @@ if(n)try{umami.track(n,{page:location.pathname,link:(a.textContent||a.getAttribu
     <a href="/#testimonials" class="nav-link">Testimonials</a>
     <a href="/#assessment" class="nav-link">Assessment</a>
     <a href="/#about" class="nav-link">About</a>
-    <div class="nav-dd" data-dd><button type="button" class="nav-link dd-btn" aria-expanded="false" aria-controls="svc-menu">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel" id="svc-menu">
-      <a href="/foundation-sprint"><b>Foundation Sprint</b><span>The systems your property runs on, built in one go</span></a>
+    <div class="nav-dd is-current" data-dd><button type="button" class="nav-link dd-btn" aria-expanded="false" aria-controls="svc-menu">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel" id="svc-menu">
+      <a href="/foundation-sprint" aria-current="page"><b>Foundation Sprint</b><span>The systems your property runs on, built in one go</span></a>
       <a href="/concierge-ops"><b>Concierge Ops</b><span>Your day-to-day admin, handled</span></a>
       <a href="/fractional-operations-director"><b>Fractional Retreat Operations Director</b><span>Your part-time COO, month to month</span></a>
       <a href="/growth-marketing"><b>Growth Marketing</b><span>Get your property seen by the right guests</span></a>
-      <a href="/buying-a-retreat" class="dd-feature"><b>Buying a retreat?</b><span>Pre-purchase review and your first 90 days</span></a>
+      <a href="/buying-a-retreat"><b>Buying a retreat?</b><span>Pre-purchase review and your first 90 days</span></a>
       <a href="/#services" class="dd-all">Compare all services →</a>
     </div></div>
     <a href="/field-notes/" class="nav-link">Field Notes</a>
@@ -258,6 +258,6 @@ build();
 <script src="js/menu.js?v=2026-10-21a" defer></script>
 <script src="js/luxe.js?v=2026-11-07L" defer></script>
 
-<script src="js/svc.js?v=2026-11-29a" defer></script><script src="js/svdemo.js?v=2026-11-29a" defer></script><script src="js/bp.js?v=2026-11-29a" defer></script>
+<script src="js/svc.js?v=2026-11-29b" defer></script><script src="js/svdemo.js?v=2026-11-29b" defer></script><script src="js/bp.js?v=2026-11-29b" defer></script>
 </body>
 </html>
