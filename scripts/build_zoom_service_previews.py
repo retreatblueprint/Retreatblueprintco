@@ -29,7 +29,7 @@ def faq_from(page):
     items = re.findall(r'<details.*?</details>', s, re.S)
     out = []
     for d in items:
-        d = re.sub(r'href="/(foundation-sprint|concierge-ops|fractional-operations-director|growth-marketing|buying-a-retreat)"', r'href="/preview/svc/\1.html"', d)  # keep links inside the preview
+        d = re.sub(r'href="/(operating-system|foundation-sprint|concierge-ops|fractional-operations-director|growth-marketing|buying-a-retreat)"', r'href="/preview/svc/\1.html"', d)  # keep links inside the preview
         for a, b in FAQ_WORDS: d = d.replace(a, b)
         out.append(d)
     return '\n'.join(out)
@@ -246,7 +246,7 @@ EXTRA = {
   <div class="svpk svpk--mid"><div class="svpk-top"><p class="svrk">Done for you, end to end</p><h3>Fully managed</h3><p class="svpk-price"><b>Priced on scope</b> <span>agreed on a free call</span></p><p class="svpk-desc">Strategy plus a dedicated team that creates, posts, reaches out and follows up for you.</p><a class="btn svtb" href="@@CALL@@" target="_blank" rel="noopener">Discuss Fully managed</a></div>
    <p class="svpk-plus">Everything in Strategy only, plus</p><ul><li>A dedicated marketing lead, fully managed</li><li>Content creation handled end to end</li><li>Social media systems and scheduling</li><li>Outreach campaigns to guests and retreat leaders, and a sales funnel</li><li>A custom lead generator that collects interested guests</li></ul></div>
  </div>
- <p class="svpk-note">Marketing brings in more inquiries, so they need somewhere to land. If bookings still run through your inbox and memory, pair it with the <a href="/preview/svc/foundation-sprint.html">Foundation Sprint</a> or <a href="/preview/svc/concierge-ops.html">Concierge Ops</a>.</p></div>""",
+ <p class="svpk-note">Marketing brings in more inquiries, so they need somewhere to land. If bookings still run through your inbox and memory, pair it with a <a href="/preview/svc/operating-system.html">custom operating system</a> or <a href="/preview/svc/concierge-ops.html">Concierge Ops</a>.</p></div>""",
  '@@BUYTWO@@': """<div class="svbuy"><p class="label">Two ways I help</p><h2 class="title">Before you buy, and after you get the keys.</h2>
  <div class="svpaths">
   <div class="svpath"><p class="svrk">For buyers and investors &middot; thinking of buying</p><h3>Pre-Purchase Operations Review</h3>
@@ -319,7 +319,7 @@ ME = ('<div class="svme"><img src="assets/img/shila-avatar.jpg" alt="Shila Kandi
       '<a href="/preview/#about">Read my story &rarr;</a></p></div>')
 
 OTHERS = {
- 'foundation-sprint': ('Foundation Sprint', 'The systems behind a smooth stay, built piece by piece: bookings, payments, guest communication and your numbers.', 'From $100 &middot; build your own quote'),
+ 'operating-system': ('Custom Operating System', 'Bookings, guests, team and money in one place, built in 45 days and running by day 90.', 'Start with a $97 mock-up'),
  'concierge-ops': ('Concierge Ops', 'From first inquiry to final invoice: inquiries, guests, coordination and invoices, handled in your voice.', 'From $250 USD / month'),
  'fractional-operations-director': ('Fractional Retreat Operations Director', 'Monthly reports on occupancy, rates, costs and cash flow, turned into your next move.', 'From $1,800 USD / month'),
  'growth-marketing': ('Growth Marketing', 'Strategy, content and outreach so the right guests find your property, trust it and book.', 'From $500 USD / month'),
@@ -334,7 +334,7 @@ READING = {
 def more_html(slug, pg):
     me = ('<div class="svbio"><img src="assets/img/shila-avatar.jpg" alt="Shila Kandiah" width="120" height="120" loading="lazy">'
           '<div><p class="label">Who you&rsquo;ll work with</p><p class="svbio-t"><b>Shila Kandiah, Retreat Operations Director.</b> 10 years in business operations management, now focused entirely on boutique wellness hospitality. On-site across Central America, remote worldwide.</p>'
-          '<p class="svbio-l"><a href="/preview/#about">Read my story &rarr;</a><a href="/preview/#testimonials">See client results &rarr;</a></p></div></div>')
+          '<p class="svbio-l"><a href="/preview/#about">Read my story &rarr;</a><a href="/preview/#results">See client results &rarr;</a></p></div></div>')
     cards = ''.join(f'<a class="svother" href="/preview/svc/{k}.html"><b>{n}</b><p>{d}</p><span>{pr} &rarr;</span></a>' for k, (n, d, pr) in OTHERS.items() if k != slug)
     others = f'<div class="svothers-w"><p class="label">Other services</p><h2 class="title">Need something different?</h2><div class="svothers">{cards}</div></div>'
     rd = ''
@@ -580,8 +580,10 @@ def build(slug, pg, shell_head, shell_nav, shell_foot):
     head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = re.sub(r'preview/zoom\.css\?v=\d+', 'preview/zoom.css?v=60', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=36">\n</head>')
-    foot = re.sub(r'<script src="preview/zoom\.js[^"]*" defer></script>', '<script src="preview/svc.js?v=4" defer></script><script src="preview/svdemo.js?v=9" defer></script>', shell_foot)
+    head = re.sub(r'<link rel="stylesheet" href="preview/tour\.css[^"]*">\n?', '', head)
+    if 'preview/svc.css' not in head: head = head.replace('</head>', '<link rel="stylesheet" href="preview/svc.css?v=36">\n</head>')
+    foot = re.sub(r'<script src="preview/(zoom|svc|tour)\.js[^"]*" defer></script>', '', shell_foot)
+    foot = foot.replace('</body>', '<script src="preview/svc.js?v=4" defer></script><script src="preview/svdemo.js?v=9" defer></script>\n</body>', 1)
     shell_nav = shell_nav.replace('<a href="/preview/#top" class="nav-link" aria-current="page" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Home', '<a href="/preview/" class="nav-link">Home')
     nav_here = shell_nav.replace(f'<a href="/preview/svc/{slug}.html">', f'<a href="/preview/svc/{slug}.html" aria-current="page">').replace('<div class="nav-dd" data-dd>', '<div class="nav-dd is-current" data-dd>')
     page = head + nav_here + world + foot
@@ -593,18 +595,47 @@ def main():
     s = open('preview/index.html').read()
     a = s.index('</head>') + len('</head>')
     shell_head = s[:a]
-    w = s.index('<div class="zworld"')
+    w = s.index('<div class="zworld')
     shell_nav = s[a:w]
     f = s.index('<footer')
     # page ends: footer and scripts
     shell_foot = s[f:]
+    # the homepage's dialogs (tour, testimonials, story) stay on the homepage
+    shell_foot = re.sub(r'(</footer>).*?(?=\n?<script)', r'\1', shell_foot, count=1, flags=re.S)
     # service links in nav/footer point at the preview versions
     for slug in PAGES:
         shell_nav = shell_nav.replace(f'href="/{slug}"', f'href="/preview/svc/{slug}.html"')
         shell_foot = shell_foot.replace(f'href="/{slug}"', f'href="/preview/svc/{slug}.html"')
+    shell_nav = shell_nav.replace('href="/preview/#sample"', 'href="/preview/svc/operating-system.html#sample"').replace('href="/preview/#how"', 'href="/preview/svc/operating-system.html#how"')
     for slug, pg in PAGES.items():
+        if slug in RETIRED: continue
         build(slug, pg, shell_head, shell_nav, shell_foot)
         print('built preview/svc/' + slug + '.html')
+    build_os(shell_head, shell_nav, shell_foot)
+    for old, new in RETIRED.items():
+        open(f'preview/svc/{old}.html', 'w').write(redirect_html(new))
+        print(f'built preview/svc/{old}.html (redirect)')
+
+# Dec 2026 trial: the whole site points at one offer. Retired pages redirect (the old copy stays in PAGES and in git tag site-before-os-trial).
+RETIRED = {'foundation-sprint': '/preview/svc/operating-system.html'}
+
+def redirect_html(to):
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved · Retreat Blueprint Co.</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<script>location.replace("{to}"+location.hash)</script></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>\n')
+
+def build_os(shell_head, shell_nav, shell_foot):
+    body = open('content/operating-system.html').read()
+    world, dialogs = body.split('<!-- dialogs -->')
+    world = world.split('-->', 1)[1].strip()
+    head = re.sub(r'<title>.*?</title>', '<title>Preview · Custom Operating System · Retreat Blueprint Co.</title>', shell_head, flags=re.S)
+    head = re.sub(r'<link rel="canonical"[^>]*>\s*', '', head)
+    head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
+    nav = (shell_nav.replace('href="/preview/svc/operating-system.html#sample"', 'href="#sample"').replace('href="/preview/svc/operating-system.html#how"', 'href="#how"')
+                    .replace('href="/preview/svc/operating-system.html#pricing"', 'href="#pricing"'))
+    foot = shell_foot.replace('</footer>', '</footer>' + dialogs.strip(), 1)
+    open('preview/svc/operating-system.html', 'w').write(head + nav + world + foot)
+    print('built preview/svc/operating-system.html')
 
 if __name__ == '__main__':
     main()
