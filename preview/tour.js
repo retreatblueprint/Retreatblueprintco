@@ -17,10 +17,12 @@
   [].slice.call(document.querySelectorAll('[data-demo]')).forEach(function (b) { b.addEventListener('click', function () { slot.innerHTML = '<iframe title="Sample operating system" src="' + DEMO + '#' + cur + '"></iframe>'; d.showModal(); }); });
   d.querySelector('.tr-x').addEventListener('click', shut); d.addEventListener('click', function (e) { if (e.target === d) shut(); });
   d.addEventListener('close', function () { slot.innerHTML = ''; });
-  // stories and testimonials
+  // stories and testimonials (the homepage's zoom.js already opens these)
+  if (!document.querySelector('.zworld:not(.svworld)')) {
   function dialog(btn, el) { if (!btn || !el) return; btn.addEventListener('click', function () { el.showModal(); }); el.querySelector('.aclose').addEventListener('click', function () { el.close(); }); el.addEventListener('click', function (e) { if (e.target === el) el.close(); }); }
   [].slice.call(document.querySelectorAll('.tread')).forEach(function (b) { dialog(b, document.getElementById(b.dataset.open)); });
   dialog(document.querySelector('.aread'), document.querySelector('dialog.astory:not(.tdlg)'));
+  }
   var toast = document.querySelector('.os-toast'), tm;
   if (toast) document.addEventListener('click', function (e) { if (!e.target.closest('[data-buy]')) return; toast.textContent = 'Preview only. On the live page this opens the $97 payment, then the questionnaire.'; toast.classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { toast.classList.remove('on'); }, 4500); });
 })();

@@ -1,0 +1,21 @@
+/* Homepage, Dec 2026 operating system trial: the zoom homepage with the tour, how it works and the $97 start */
+.zs2.os-tour > .wrap { width: 100% !important; max-width: none; padding: clamp(80px, 10vh, 96px) var(--gutter) clamp(14px, 2.4vh, 26px); align-items: center; gap: 10px; }
+.os-tour .os-head { text-align: center; }
+.os-tour .venue-eyebrow { color: #F0D9A8; margin: 0 0 .35rem; text-shadow: 0 1px 10px rgba(0,20,30,.5); }
+.os-tour .venue-h { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.1; margin: 0; text-shadow: 0 2px 24px rgba(0,20,30,.4); }
+.os-tour .venue-h em { color: #F3DDB0; }
+.os-how .display em { color: #FCE3B4; font-style: italic; }
+.os-how .pane { cursor: default; }
+.os-how .door-price { margin-top: auto; }
+.os-how .os-more { text-align: center; margin: 14px 0 0; }
+.zs5 .os-shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 18px 44px rgba(30,20,10,.22); }
+.zs5 .os-shot .assess-note { margin-top: .6rem; }
+.zs5 .ssteps li b { min-width: 7.2rem; }
+.anchor-alias { position: absolute; top: 0; }
+@media (max-width: 760px) {
+  .zs2.os-tour > .wrap { width: 100% !important; padding: 76px 14px 14px; justify-content: flex-start; }
+  .os-tour .venue-eyebrow { display: none; }
+  .os-tour .venue-h { font-size: 1.35rem; }
+  .zs5 .os-shot { display: none; }
+  .zs5 .ssteps li { display: block; } .zs5 .ssteps li b { display: block; }
+}
