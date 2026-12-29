@@ -239,6 +239,16 @@ a{color:inherit}a:hover{opacity:.75}
 #results .xvt .cap{text-align:left}@media (max-width:620px){#results .xvt .cap{white-space:nowrap;font-size:9.5px;letter-spacing:.14em}#results .zrow .xv{flex-basis:100%}}
 #results .zin .ystat,#results .zin .ymeta{text-align:center}
 </style>
+
+<style>
+/* tabs: switch instantly, no reflow, no scroll jump */
+.osx input,.x input{position:fixed!important;top:50%;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.oxlaptop{display:grid}.oxlaptop .oxbar{grid-area:1/1}
+.oxlaptop img{display:block!important;grid-area:2/1;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s .18s;animation:none!important}
+.oxphone img{display:block!important;position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s .18s;animation:none!important}
+#ox1:checked~.oxstage .v1,#ox2:checked~.oxstage .v2,#ox3:checked~.oxstage .v3,#ox4:checked~.oxstage .v4,#ox5:checked~.oxstage .v5,#ox6:checked~.oxstage .v6,#ox7:checked~.oxstage .v7,#ox8:checked~.oxstage .v8,#ox9:checked~.oxstage .v9,#ox10:checked~.oxstage .v10{opacity:1;visibility:visible;transition:opacity .18s ease}
+.xpane{animation:none!important}
+</style>
 </head>
 <body>
 <div class="rw" style="font-family:'Jost',system-ui,sans-serif;color:#3A3329;background:#EFE8DC;font-size:16px;line-height:1.75;overflow-x:hidden">
@@ -313,7 +323,7 @@ a{color:inherit}a:hover{opacity:.75}
     <p class="v9"><b>Leaders arrive prepared.</b> Their own portal with tasks, agreements, guests and payouts.</p>
     <p class="v10"><b>Guests have everything in one link.</b> Payment, details, schedule and what to do before they arrive.</p>
   </div>
-  <div style="text-align:center;margin-top:28px"><a href="#sample" class="osbtn" style="display:inline-block">Try the full demo</a></div>
+  <div style="text-align:center;margin-top:28px"><a href="/demo/" class="osbtn" style="display:inline-block">Try the full demo</a></div>
 </section>
 
 <!-- 5 · THE SAND GARDEN: four steps across the open sand -->
